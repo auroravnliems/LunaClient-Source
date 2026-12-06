@@ -1,0 +1,27 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+target/
+src-tauri/gen/
+# Khoá ký bản cập nhật — TUYỆT ĐỐI không commit
+.keys/
+.env*
+release/
+
+# Ảnh Arcana chép tạm để xem trước (riêng tư, không commit / không build)
+public/__arcana_dev/
+
+# Nhật ký phát triển + ghi chú cho trợ lý AI: giữ ở máy, không đưa lên repo công khai
+HANDOFF.md
+CLAUDE.md
+*.log
+
+# Gradle / IDE (mod Java)
+.gradle/
+build/
+run/
+.idea/
+*.iml
+.kotlin/

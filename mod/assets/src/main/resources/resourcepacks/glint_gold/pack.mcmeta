@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "description": "Ánh phù phép màu vàng (LunaClient)",
+    "pack_format": 34,
+    "supported_formats": [
+      34,
+      1000
+    ],
+    "min_format": 34,
+    "max_format": 1000
+  }
+}

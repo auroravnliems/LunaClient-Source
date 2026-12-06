@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "lunaclient_assets",
+  "version": "${version}",
+  "name": "LunaClient (tài nguyên)",
+  "description": "Ảnh, font và chữ của giao diện LunaClient trong game (dùng chung cho mọi bản Minecraft).",
+  "authors": ["LunaMC"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/lunaclient/icon.png",
+  "environment": "client",
+  "depends": {
+    "minecraft": ">=1.21"
+  }
+}

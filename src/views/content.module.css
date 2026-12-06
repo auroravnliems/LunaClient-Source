@@ -1,0 +1,235 @@
+/* Trang Mod / Resource pack / Shader (Content.tsx). */
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tabLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+.tabHint {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.notice {
+  padding: 11px 14px;
+  background: color-mix(in srgb, var(--warning) 11%, transparent);
+  box-shadow: inset 3px 0 0 var(--warning);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.notice[data-tone="info"] {
+  background: var(--accent-2-soft);
+  box-shadow: inset 3px 0 0 var(--accent-2);
+  color: var(--text-2);
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.dropHint {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+.search svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -7.5px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.search :global(.input) {
+  padding-left: 34px;
+}
+
+/* Danh sách đã cài */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.item {
+  --c: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px 10px 10px;
+  animation: rise 0.5s var(--out) both;
+}
+.disabled .thumb,
+.disabled .name {
+  opacity: 0.5;
+}
+.name {
+  font-size: 13px;
+  font-weight: 600;
+}
+.sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+/* Mod Horizon không chạy được: lý do, tối đa 2 dòng (đủ câu ở title). */
+.problem {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--danger);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.thumb,
+.thumbLg {
+  --c: 7px;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-3) 50%, var(--panel-2)), var(--panel-2));
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+/* Khám phá: lưới 2 cột */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 10px;
+}
+.hit {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  animation: rise 0.5s var(--out) both;
+}
+.thumbLg {
+  --c: 10px;
+  width: 64px;
+  height: 64px;
+  font-size: 26px;
+  transition: transform 0.3s var(--out);
+}
+.hit:hover .thumbLg {
+  transform: translate3d(0, -2px, 0) rotate(-3deg);
+}
+.hitBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.hitHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.hitHead strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.hitHead span {
+  font-size: 11px;
+}
+.desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.hitFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.downloads {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 4px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-2-ink);
+}
+.downloads svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Lớp thả file */
+.drop {
+  position: fixed !important;
+  left: 0;
+  top: var(--titlebar-h);
+  right: var(--rail-w);
+  bottom: var(--bar-h);
+  z-index: 40;
+  max-width: none !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--overlay);
+  box-shadow:
+    inset 0 0 0 2px var(--accent-2),
+    inset 0 0 0 14px color-mix(in srgb, var(--bg) 40%, transparent);
+  color: var(--text);
+  animation: fade 0.2s ease both;
+}
+.drop svg {
+  width: 40px;
+  height: 40px;
+  color: var(--accent-2);
+  animation: bob 1.6s ease-in-out infinite;
+}
+.drop b {
+  font-size: 17px;
+}
+.drop small {
+  color: var(--text-2);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}

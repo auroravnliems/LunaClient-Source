@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "lunaclient",
+  "version": "${version}",
+  "name": "LunaClient",
+  "description": "Giao diện trong game của LunaClient: màn hình chính, server ghim, huy hiệu người dùng. Cần Fabric API (nạp ảnh/font của mod).",
+  "authors": ["LunaMC"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/lunaclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.asgmc.lunaclient.LunaClientMod"]
+  },
+  "mixins": ["lunaclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "${minecraft}",
+    "lunaclient_assets": "*",
+    "java": ">=${java}"
+  }
+}

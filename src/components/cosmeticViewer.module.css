@@ -1,0 +1,15 @@
+/* Khung xem trước nhân vật 3D (CosmeticViewer.tsx). */
+.viewer {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.viewer:active {
+  cursor: grabbing;
+}
+.viewer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

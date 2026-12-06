@@ -1,0 +1,17 @@
+id = "universal_viewer"
+name = "Universal Viewer"
+version = "0.2.2"
+description = "Map pictures on slot icons and in the tooltip; see inside shulker boxes and bundles by holding Shift; placed shulker boxes open in their own colour."
+authors = []
+license = "MIT"
+# LUNA: gói đi kèm Horizon bản Luna. Mã đã biên dịch sẵn trong exe (crate luna-mod-universal-viewer); exe tự ghi gói này
+# ra horizon-native-mods/ khi chạy. Mixin vanilla_map viết tay trong engine.
+api = "0.2"
+side = "client"
+# registries: "May add blocks, items, mob effects and entity types to your worlds".
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "f1bb66f353cf67f2aa4665293fc75c8d91186fc7"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

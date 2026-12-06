@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LunaClient",
+  "version": "1.0.3",
+  "identifier": "net.asgmc.lunaclient",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:3000",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../out"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "LunaClient",
+        "width": 1200,
+        "height": 740,
+        "minWidth": 1000,
+        "minHeight": 640,
+        "center": true,
+        "resizable": true,
+        "decorations": false,
+        "shadow": true,
+        "backgroundColor": "#0b0c11",
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data: blob: https: http://textures.minecraft.net",
+        "font-src": "'self' data:",
+        "connect-src": "'self' ipc: http://ipc.localhost"
+      },
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "LunaMC",
+    "shortDescription": "Minecraft launcher",
+    "longDescription": "Launcher Minecraft Java cho cộng đồng Luna Network: menu mod kiểu Lunar trong game, quét mã độc mod, Fabric/Forge/NeoForge/Quilt.",
+    "category": "Game",
+    "homepage": "https://luna.asgmc.net",
+    "createUpdaterArtifacts": true,
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico", "icons/icon.icns"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "languages": ["Vietnamese", "English"]
+      }
+    },
+    "linux": {
+      "deb": { "section": "games" },
+      "rpm": { "release": "1" },
+      "appimage": { "bundleMediaFramework": false }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU2QzIyODk4OTU1NjI0NDgKUldSSUpGYVZtQ2pDNWtJT1BVcUh2dFhsQzVKQUI0RmUvdU5iYnVmT0JiY1loZm1oQTVjRTNtZXUK",
+      "endpoints": ["https://luna.asgmc.net/update/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

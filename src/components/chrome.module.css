@@ -1,0 +1,316 @@
+/* ------------------------------ Thông báo (toast) ------------------------------ */
+
+.toasts {
+  position: fixed;
+  right: calc(var(--rail-w) + 16px);
+  bottom: calc(var(--bar-h) + 14px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: 360px;
+  pointer-events: none;
+}
+.toast {
+  --c: 12px;
+  --k: var(--accent-2);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  padding: 12px 12px 14px 16px;
+  background: var(--panel);
+  box-shadow:
+    inset 0 0 0 1px var(--line-2),
+    inset 3px 0 0 var(--k);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  pointer-events: auto;
+  user-select: text;
+  animation: toastIn 0.5s var(--ov) both;
+}
+:global(html[data-shade="dark"]) .toast {
+  background: color-mix(in srgb, var(--bg) 70%, var(--panel-2));
+}
+.toast[data-kind="success"] {
+  --k: var(--success);
+}
+.toast[data-kind="error"] {
+  --k: var(--danger);
+}
+.toast[data-kind="warning"] {
+  --k: var(--warning);
+}
+.toastIcon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+  color: var(--k);
+}
+.toastText {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.toastLabel {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--k);
+}
+.toastAction {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.toastClose {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  transition: color var(--t-hover);
+}
+.toastClose:hover {
+  color: var(--text);
+}
+/* Vạch đếm ngược thời gian tự tắt: co bằng transform. */
+.toastTimer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--k);
+  opacity: 0.7;
+  transform-origin: left;
+  animation: timer var(--ttl) linear both;
+}
+@keyframes timer {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0);
+  }
+}
+
+/* ------------------------------ Hộp thoại ------------------------------ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+  background: var(--overlay);
+  animation: fade 0.22s ease both;
+}
+.dialog {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100vh - 80px);
+  display: flex;
+  animation: dialogIn 0.5s var(--ov) both;
+}
+.dialogWide {
+  width: min(780px, 100%);
+}
+.modal {
+  --c: 18px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--line-2) calc(50% - 1px), var(--line-2) 50%, transparent 50%)
+      100% 0 / var(--c) var(--c) no-repeat,
+    linear-gradient(to top right, transparent 50%, var(--line-2) 50%, var(--line-2) calc(50% + 1px), transparent calc(50% + 1px))
+      0 100% / var(--c) var(--c) no-repeat,
+    var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+}
+:global(html[data-shade="dark"]) .modal {
+  background-color: color-mix(in srgb, var(--bg) 55%, var(--panel-2));
+}
+.crossTl {
+  left: -14px;
+  top: -14px;
+}
+.crossBr {
+  right: -14px;
+  bottom: -14px;
+}
+.modalHead {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 18px 14px 22px;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.modalHead::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 2px;
+  background: var(--accent);
+}
+.modalHead h2 {
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.modalBody {
+  min-height: 0;
+  padding: 18px 22px;
+  overflow-y: auto;
+}
+.modalFoot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px 18px;
+  box-shadow: inset 0 1px 0 var(--line);
+}
+@keyframes peekIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+}
+
+/* ------------------------------ Console ------------------------------ */
+
+.console {
+  --c: 16px;
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  height: min(48%, 420px);
+  /* Ngăn log luôn tối (dễ đọc log) ở mọi chủ đề: đặt lại token chữ / viền bên trong. */
+  --text: #f3eefb;
+  --text-2: #c9c0da;
+  --text-3: #9a90ad;
+  --line: rgb(255 255 255 / 0.12);
+  --line-2: rgb(255 255 255 / 0.24);
+  --panel-2: rgb(255 255 255 / 0.06);
+  --panel-hi: rgb(255 255 255 / 0.12);
+  color: var(--text);
+  background: color-mix(in srgb, var(--console) 95%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  animation: drawerUp 0.45s var(--out) both;
+}
+.consoleHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 10px 18px;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.consoleHead strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.consoleBody {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 18px 14px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: pre;
+  user-select: text;
+  color: #d7cfe6;
+}
+.consoleEmpty {
+  font-family: var(--font);
+  color: var(--text-3);
+}
+.logErr {
+  color: #ff7b9c;
+}
+.logWarn {
+  color: #ffd27a;
+}
+@keyframes drawerUp {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+/* ------------------------------ Hộp thoại xác nhận ------------------------------ */
+/* Aurora đứng cạnh lời nhắn, chân chạm mép dưới phần thân hộp thoại. */
+.confirm {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  min-height: 110px;
+}
+.confirmEmote {
+  flex: none;
+  width: 128px;
+  height: 146px;
+  margin: -12px 0 -18px -6px;
+  object-fit: contain;
+  object-position: bottom center;
+  animation: confirmIn 0.45s var(--ov) both;
+  pointer-events: none;
+}
+.confirmText {
+  flex: 1;
+  align-self: center;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+.confirmText strong {
+  color: var(--text);
+}
+@keyframes confirmIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0) rotate(-4deg);
+  }
+}

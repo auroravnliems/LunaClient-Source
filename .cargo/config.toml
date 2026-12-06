@@ -1,0 +1,2 @@
+[build]
+# Muốn để thư mục build Rust (nặng vài GB) ở chỗ khác thì đặt biến môi trường CARGO_TARGET_DIR.

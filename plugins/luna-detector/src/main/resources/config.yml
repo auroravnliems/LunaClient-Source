@@ -1,0 +1,87 @@
+# ============================================================
+#  LunaClientDetector — cấu hình
+#  Nhận diện người chơi đang dùng LunaClient / TachyonClient.
+#  Sửa xong gõ /lunaclient reload để áp dụng (không cần restart).
+# ============================================================
+
+# Các nguồn dùng để quyết định "người này đang dùng client".
+# Chỉ cần MỘT nguồn báo là đủ (trừ khi bật require-hello bên dưới).
+sources:
+  # Client tự gửi gói giới thiệu (hello) kèm phiên bản. Đáng tin nhất, có đủ thông tin.
+  hello: true
+  # Client có đăng ký kênh "lunaclient:hello". Không có phiên bản, nhưng nhận diện được rất sớm.
+  channel: true
+  # Hỏi dịch vụ huy hiệu của LunaClient xem người đó có đang mở client không.
+  badge: true
+
+# true = CHỈ tin gói hello, bỏ qua hai nguồn còn lại (chặt hơn, nhưng cần client gửi hello được).
+# false = một trong ba nguồn báo là tính.
+require-hello: false
+
+# Tên client hiển thị khi nguồn phát hiện không cho biết tên (kênh / huy hiệu).
+default-brand: "LunaClient"
+
+# Khi phát hiện bằng kênh/huy hiệu, chờ thêm bao nhiêu tick (20 tick = 1 giây) để gói hello kịp đến
+# rồi mới bắn LunaClientDetectEvent, để sự kiện có đủ thông tin phiên bản. 0 = bắn ngay.
+hello-wait-ticks: 20
+
+# Sau khi người chơi vào server bao nhiêu giây thì kiểm tra lại các kênh đã đăng ký và hỏi dịch vụ huy hiệu
+# riêng cho người đó. Placeholder vẫn trả theo trạng thái hiện có trong lúc chờ.
+grace-seconds: 3
+
+# Dịch vụ huy hiệu (chỉ dùng khi sources.badge = true).
+badge-api:
+  url: "https://luna-badge.asgmc.net/v1/lookup"
+  # Bao lâu hỏi một lần cho toàn bộ người đang online (client gửi heartbeat 30 giây/lần). Tối thiểu 10.
+  interval-seconds: 30
+  # Quá thời gian này thì bỏ qua lần hỏi đó (giây).
+  timeout-seconds: 8
+
+# Chuỗi trả về của %lunaclient_using%. Mặc định đúng "true"/"false" để viết script cho dễ.
+placeholders:
+  "true": "true"
+  "false": "false"
+
+# Biểu tượng client. Hỗ trợ mã màu &a, &l... và màu hex &#RRGGBB.
+icon:
+  # Glyph logo (U+E7C1). Người dùng client thấy hình logo mặt trăng;
+  # người khác cần resource pack (xem /lunaclient pack) mới thấy hình.
+  text: ""
+  # Chữ thay thế khi người xem không thấy được glyph.
+  fallback: "&#ff7eb6☾"
+  # Trả về khi người chơi KHÔNG dùng client (để trống = không hiện gì).
+  not-using: ""
+  # %lunaclient_icon% và %lunaclient_icon_always% (không biết ai đang xem) dùng loại nào:
+  # "text" = glyph, "fallback" = chữ thay thế.
+  plain: "text"
+
+# Bật để ghi thêm log chẩn đoán vào console.
+debug: false
+
+# Thông báo của lệnh /lunaclient. {tên} là chỗ được thay giá trị.
+messages:
+  prefix: "&#ff7eb6[LunaClient] &7"
+  no-permission: "&cBạn không có quyền dùng lệnh này."
+  usage: "&eDùng: &f/lunaclient <list | check <người chơi> | reload | pack>"
+  unknown-sub: "&cKhông có lệnh con &f{sub}&c."
+  reloaded: "&aĐã tải lại cấu hình. Nguồn đang bật: &f{sources}&a."
+  reload-warn-no-source: "&eCảnh báo: không có nguồn phát hiện nào đang bật, sẽ không ai được nhận là dùng client."
+  list-header: "&aĐang có &f{count}&a/&f{online} &angười chơi dùng client:"
+  list-empty: "&7Hiện không có ai đang dùng client."
+  list-line: "&7- &f{name} &8| &b{brand} {version} &8| &7MC {mc} &8| &e{source}"
+  check-usage: "&eDùng: &f/lunaclient check <người chơi>"
+  check-not-found: "&cKhông có người chơi nào đang online tên &f{name}&c."
+  check-header: "&aThông tin client của &f{name}&a:"
+  check-using-yes: "&7- Đang dùng client: &aCó &7(nguồn tính: &e{source}&7)"
+  check-using-no: "&7- Đang dùng client: &cKhông"
+  check-brand: "&7- Client: &b{brand} {version} &7(Minecraft {mc})"
+  check-since: "&7- Phát hiện từ: &f{since}"
+  check-hello-yes: "&7- Gói hello: &aĐã nhận &7({detail})"
+  check-hello-no: "&7- Gói hello: &cChưa nhận"
+  check-channel-yes: "&7- Kênh lunaclient:hello: &aĐã đăng ký"
+  check-channel-no: "&7- Kênh lunaclient:hello: &cChưa đăng ký"
+  check-badge-yes: "&7- Dịch vụ huy hiệu: &aĐang online"
+  check-badge-no: "&7- Dịch vụ huy hiệu: &cKhông thấy online"
+  check-source-off: " &8(nguồn này đang tắt trong config)"
+  pack-done: "&aĐã xuất resource pack mẫu ra &f{path}&a ({count} file + file zip &f{zip}&a)."
+  pack-fail: "&cXuất resource pack thất bại: {error}"

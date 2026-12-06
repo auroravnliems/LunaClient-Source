@@ -1,0 +1,118 @@
+# Build trọn bộ Horizon bản Luna (fork nhánh `luna`) cho Windows x64, Linux x64, macOS (Apple Silicon + Intel) trên máy
+# GitHub — chép từ game-build.yml gốc của Horizon, bỏ phần cần máy riêng của họ (Mac mini, ký + notarize Apple).
+# - "Run workflow" (Actions) để build thử: gói ở Artifacts.
+# - Đẩy tag luna-* để build + tạo GitHub Release.
+# Người phát hành LunaClient tải các gói này về rồi chạy scripts/publish-horizon-luna.ps1 -Full ... để KÝ manifest bằng
+# khoá LunaClient (khoá không bao giờ lên GitHub) và đưa lên luna.asgmc.net.
+name: Build Horizon bản Luna
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["luna-*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows-x64
+            os: windows-latest
+            dir: horizon-windows-x64
+            asset: horizon-windows-x64.zip
+            exe: .exe
+            rustflags: -C target-feature=+crt-static
+          - name: linux-x64
+            os: ubuntu-22.04
+            dir: horizon-linux-x86_64
+            asset: horizon-linux-x86_64.tar.gz
+          - name: macos-arm64
+            os: macos-latest
+            dir: horizon-macos-arm64
+            asset: horizon-macos-arm64.zip
+          - name: macos-x64
+            os: macos-latest
+            target: x86_64-apple-darwin
+            dir: horizon-macos-x64
+            asset: horizon-macos-x64.zip
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    env:
+      RUSTFLAGS: ${{ matrix.rustflags }}
+      # Cùng bản Nightly mà launcher ghim (manifest luna-horizon.json).
+      HORIZON_NIGHTLY: "2026-11-18 0b14f8a"
+      BIN: ${{ matrix.target && format('target/{0}/release', matrix.target) || 'target/release' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: rust
+        run: echo "version=$(cat tools/ci/rust-version)" >> "$GITHUB_OUTPUT"
+      - name: Rust
+        run: |
+          rustup toolchain install "${{ steps.rust.outputs.version }}" --profile minimal
+          rustup default "${{ steps.rust.outputs.version }}"
+          if [ -n "${{ matrix.target }}" ]; then rustup target add "${{ matrix.target }}"; fi
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: luna-${{ matrix.name }}
+      - name: ALSA và udev (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libasound2-dev libudev-dev
+      - name: Build game, horizon-ctl, horizon-prepare, horizon-server
+        run: >
+          cargo build --release --locked ${{ matrix.target && format('--target {0}', matrix.target) || '' }}
+          -p horizon-official --bin horizon-official -p horizon-client-lib --bin horizon-ctl
+          -p horizon-prepare --bin horizon-prepare -p horizon-server --bin horizon-server
+      - name: Kiểm tra chạy được
+        run: |
+          set -euo pipefail
+          cp -f "$BIN/horizon-official${{ matrix.exe }}" "$BIN/horizon-client${{ matrix.exe }}"
+          for b in horizon-client horizon-ctl horizon-prepare horizon-server; do
+            test -f "$BIN/$b${{ matrix.exe }}" || { echo "::error::thiếu $b"; exit 1; }
+          done
+          if [ "${{ matrix.name }}" != macos-x64 ]; then
+            "$BIN/horizon-client${{ matrix.exe }}" --help | grep -q -- '--resources'
+            "$BIN/horizon-prepare${{ matrix.exe }}" --help | grep -q -- '--minecraft-dir'
+          fi
+      - name: Đóng gói
+        run: |
+          set -euo pipefail
+          cargo run --locked -p xtask -- package "$BIN/horizon-client${{ matrix.exe }}" "dist/${{ matrix.dir }}"
+          if [ "${{ matrix.name }}" == windows-x64 ]; then python tools/ci/fetch_dxc.py "dist/${{ matrix.dir }}"; fi
+          cd dist
+          case "${{ matrix.asset }}" in
+            *.tar.gz) tar czf "${{ matrix.asset }}" "${{ matrix.dir }}" ;;
+            *) if [ "$RUNNER_OS" == Windows ]; then 7z a -tzip "${{ matrix.asset }}" "${{ matrix.dir }}" > /dev/null
+               else ditto -c -k --norsrc --noextattr --noqtn --keepParent "${{ matrix.dir }}" "${{ matrix.asset }}"; fi ;;
+          esac
+          ls -l "${{ matrix.asset }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/luna-')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum * > SHA256SUMS)
+          gh release create "${GITHUB_REF_NAME}" dist/* --repo "${GITHUB_REPOSITORY}" \
+            --title "Horizon bản Luna ${GITHUB_REF_NAME}" \
+            --notes "Fork LGPL-3.0 của Horizon (nhánh luna). Dùng qua launcher LunaClient; gói không ký Apple."

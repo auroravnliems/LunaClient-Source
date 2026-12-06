@@ -1,0 +1,260 @@
+/* Hộp thoại "Mang mod + cài đặt từ launcher khác sang". Chỉ dùng token trong globals.css nên simple/cute tự đổi da. */
+
+.intro {
+  margin: 0 0 14px;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+.state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 36px 0;
+  color: var(--text-2);
+}
+.state svg {
+  width: 18px;
+  height: 18px;
+}
+
+.source {
+  margin-bottom: 14px;
+}
+.sourceHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.row[data-on="true"] {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.row[data-blocked="true"] {
+  opacity: 0.6;
+}
+.pick {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.row[data-blocked="true"] .pick {
+  cursor: not-allowed;
+}
+.pick input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.info strong {
+  font-size: 14px;
+  color: var(--text);
+}
+.meta {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.origin {
+  margin-left: 4px;
+  color: var(--text-3);
+  font-style: italic;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+.warn {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--warning);
+}
+.side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.side .select,
+.side .input {
+  width: 168px;
+  height: 32px;
+  font-size: 12.5px;
+}
+.needVersion .select,
+.needVersion .input {
+  border-color: var(--warning);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+.check input {
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+.check small {
+  display: block;
+  color: var(--text-3);
+  font-size: 12px;
+}
+.summary {
+  flex: 1;
+  align-self: center;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+/* Tiến độ */
+.running {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 0 8px;
+}
+.runTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.runStage {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.bar {
+  height: 4px;
+  border-radius: 0;
+  background: var(--low);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  transition: width 0.2s linear;
+}
+
+/* Kết quả */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.result[data-error="true"] {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+}
+.resultHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.resultHead svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--success);
+}
+.result[data-error="true"] .resultHead svg {
+  color: var(--danger);
+}
+.resultHead strong {
+  min-width: 0;
+  font-size: 14px;
+}
+.counts {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.errorText {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+.notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.skipped summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--warning);
+}
+.skipped ul {
+  max-height: 160px;
+  margin: 6px 0 0;
+  padding-left: 18px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: var(--text-2);
+  user-select: text;
+}
+.skipped li + li {
+  margin-top: 3px;
+}
+.skipped code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  color: var(--text);
+}

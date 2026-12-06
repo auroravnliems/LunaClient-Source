@@ -1,0 +1,16 @@
+# LUNA: Universal Viewer 0.2.2 (https://github.com/Aiken1609/uni-viewer, MIT — LICENSE), gộp nguyên bản vào Horizon
+# bản Luna: liên kết thẳng vào exe và đăng ký ở `horizon-game` (`luna_mods`), không qua launcher native-build.
+# Mixin `vanilla_map` của mod viết tay ở `horizon-client/src/game/blocks/maps` (LUNA).
+[package]
+name = "luna-mod-universal-viewer"
+version = "0.2.2"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+name = "mod_universal_viewer"
+path = "src/lib.rs"
+
+[dependencies]
+horizon-mod-api = { path = "../horizon-mod-api" }

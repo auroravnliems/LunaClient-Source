@@ -1,0 +1,17 @@
+# LUNA: World Atlas 0.4.1 (https://github.com/publicusr/atlas, MIT — LICENSE), gộp nguyên bản vào Horizon bản Luna:
+# liên kết thẳng vào exe và đăng ký ở `horizon-game` (`luna_mods`), không qua gói wasm. Đổi phím waypoint J → Y (J/K là
+# Bấm giờ của Luna). Tài nguyên (radar.json, en_us.json) đã nhúng bằng include_str!.
+[package]
+name = "luna-mod-world-atlas"
+version = "0.4.1"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+name = "mod_atlas"
+path = "src/lib.rs"
+
+[dependencies]
+horizon-mod-api = { path = "../horizon-mod-api" }
+atlas-explore = { package = "luna-atlas-explore", path = "../luna-atlas-explore" }

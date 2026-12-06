@@ -1,0 +1,63 @@
+{
+  "brands": [
+    {
+      "id": "luna",
+      "name": "LunaClient",
+      "tagline": "Nhẹ nhàng, mượt mà, sẵn sàng vào server.",
+      "accent": "#8b7cff",
+      "accent2": "#c4b5ff",
+      "discordAppId": ""
+    },
+    {
+      "id": "tachyon",
+      "name": "TachyonClient",
+      "tagline": "Nhanh hơn ánh sáng.",
+      "accent": "#38c8ff",
+      "accent2": "#9be7ff",
+      "discordAppId": ""
+    }
+  ],
+  "servers": [
+    {
+      "name": "Luna Network",
+      "address": "lunanw.online",
+      "description": "PC & PE · 1.21.11 – 26.x",
+      "featured": true,
+      "discordAppId": "",
+      "discordImage": "logo-cute",
+      "buttons": []
+    }
+  ],
+  "news": [
+    {
+      "title": "Chào mừng đến với launcher mới!",
+      "date": "2026-10-20",
+      "body": "Tạo phiên bản ở tab Tạo phiên bản, thêm tài khoản ở thanh dưới rồi bấm Chơi. Mod tải về luôn được quét mã độc trước khi cài."
+    }
+  ],
+  "presetContent": {
+    "fabric": ["fabric-api", "sodium", "lithium", "ferrite-core", "entityculling", "immediatelyfast", "modmenu", "iris", "xaeros-minimap"],
+    "quilt": ["qsl", "sodium", "lithium", "ferrite-core", "modmenu", "iris"],
+    "forge": ["embeddium", "ferrite-core", "entityculling"],
+    "neoforge": ["sodium", "ferrite-core", "entityculling", "iris"],
+    "shaders": ["complementary-reimagined", "bsl-shaders"],
+    "resourcepacks": []
+  },
+  "recommendedVersion": "1.21.11",
+  "ingame": {
+    "badgeApi": "https://luna-badge.asgmc.net",
+    "discordUrl": "",
+    "discordLabel": "Tham gia Discord",
+    "disabledModules": []
+  },
+  "discord": {
+    "launcherAppId": "1562163622560534608",
+    "largeImage": "logo-cute",
+    "buttons": []
+  },
+  "offlineRequiresPremium": false,
+  "curseforgeProxy": "https://luna-badge.asgmc.net/cf",
+  "newsUrl": "https://luna.asgmc.net/update/news.json",
+  "horizonLunaUrl": "https://luna.asgmc.net/update/horizon/luna-horizon.json",
+  "microsoftClientId": "00000000441cc96b"
+}

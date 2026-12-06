@@ -1,0 +1,1247 @@
+/* ==========================================================================
+   GIAO DIỆN LAUNCHER — ngôn ngữ thiết kế kiểu web miHoYo (18/11/2026)
+   Vuông vức, góc vát (clip-path), viền mảnh 1px, nhãn phụ chữ nhỏ in hoa, đường kẻ trang trí,
+   chuyển cảnh trượt / quét, chữ nền lớn mờ, dải chữ chạy. Hiệu ứng CHỈ dùng transform / opacity.
+   Nút / ô nhập / thẻ / công tắc vẽ bằng CSS (không còn ảnh widget của bộ asset).
+
+   Ba chế độ dùng chung bố cục + thành phần, khác bảng màu / ảnh (token đặt tập trung ở đây):
+   - simple = Synth 80 Crystal (bộ LunaClient-Synth80-V2: nền #090713, magenta #EF48E8, cyan #55EDFF, amethyst #8654DE)
+   - cute   = bảng sáng hồng / cyan của bộ Asset Kit Luna/Tachyon
+   Chữ: --font (Be Vietnam Pro, mọi chữ tiếng Việt), --font-display (Luna Synth Display: CHỈ chữ Latin / số).
+   Chuyển động theo `settings.reduceMotion` của app (html[data-reduce]) — KHÔNG theo prefers-reduced-motion,
+   vì máy người dùng tắt hiệu ứng Windows nhưng vẫn muốn thấy animation.
+   ========================================================================== */
+
+:root {
+  /* ---- Mặc định = Synth 80 tối (trước khi đọc xong cài đặt) ---- */
+  --bg: #090713;
+  --bg-2: #06040e;
+  --panel: #171125;
+  --panel-2: #1d1530;
+  --panel-hi: #261c3d;
+  --field: #110b1d;
+  --line: rgb(81 65 102 / 0.78);
+  --line-2: #6c5790;
+  --text: #f6f2ff;
+  --text-2: #b9b0cd;
+  --text-3: #857a9e;
+  --accent: #ef48e8;
+  --accent-2: #55edff;
+  --accent-3: #8654de;
+  --accent-ink: #ff8bf7;
+  --accent-2-ink: #55edff;
+  --accent-soft: rgb(239 72 232 / 0.14);
+  --accent-2-soft: rgb(85 237 255 / 0.12);
+  --cta: linear-gradient(120deg, #ffd0fc 0%, #ed72e8 45%, #a13cbb 100%);
+  --cta-ink: #220b30;
+  --success: #3fe2a8;
+  --warning: #ffc46b;
+  --danger: #ff5d8a;
+  --focus: #55edff;
+  --titlebar: rgb(11 8 23 / 0.92);
+  --rail: #0d0919;
+  --bar: rgb(11 8 23 / 0.94);
+  --overlay: rgb(5 3 12 / 0.74);
+  --grid: rgb(134 84 222 / 0.16);
+  --shade: rgb(4 2 10 / 0.55);
+  --hero-veil: linear-gradient(90deg, rgb(9 7 19 / 0.92) 0%, rgb(9 7 19 / 0.7) 38%, rgb(9 7 19 / 0.05) 72%);
+  --hero-ink: #ffffff;
+  --display-grad: linear-gradient(180deg, #ffd6fd 0%, #ef48e8 55%, #8654de 100%);
+  --wordmark: linear-gradient(180deg, #ffffff 0%, #e8defa 60%, #b9a6dc 100%);
+  --sheen: rgb(255 255 255 / 0.035);
+  --console: #0b0816;
+
+  /* Tên cũ — vài module còn dùng */
+  --surface: var(--panel);
+  --surface-2: var(--panel-2);
+  --surface-hover: var(--panel-hi);
+  --border: var(--line);
+  --border-strong: var(--line-2);
+  --accent-strong: var(--accent-ink);
+  --low: var(--panel-2);
+  --radius: 0;
+
+  /* ---- Hình học + chuyển động (đường cong của ShunguangDecor) ---- */
+  --titlebar-h: 34px;
+  --bar-h: 46px;
+  --rail-w: 204px;
+  --cut: 12px;
+  --cut-s: 7px;
+  --ov: cubic-bezier(0.17, 0.67, 0.22, 1.03);
+  --out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease: var(--out);
+  --t-hover: 160ms;
+  --t-panel: 450ms;
+
+  --font: var(--font-text), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-latin), var(--font-text), "Segoe UI", sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+/* ========== SIMPLE — bảng màu ShunguangDecor (src/styles/tokens.css): gốc là nền sáng ========== */
+html[data-mode="simple"][data-shade="light"] {
+  --bg: #f4f6f9;
+  --bg-2: #eceff4;
+  --panel: #ffffff;
+  --panel-2: #f7f9fc;
+  --panel-hi: #eef4ff;
+  --field: #ffffff;
+  --line: #e3e7ee;
+  --line-2: #c8cfda;
+  --text: #22262f;
+  --text-2: #4a5160;
+  --text-3: #8b94a3;
+  --accent: #3b7be9;
+  --accent-2: #5bc8ef;
+  --accent-3: #e889c1;
+  --accent-ink: #2f66cc;
+  --accent-2-ink: #1d86ad;
+  --accent-soft: rgb(59 123 233 / 0.1);
+  --accent-2-soft: rgb(91 200 239 / 0.14);
+  --cta: linear-gradient(120deg, #5b93f0 0%, #3b7be9 50%, #2f66cc 100%);
+  --cta-ink: #ffffff;
+  --success: #1fa56c;
+  --warning: #c98318;
+  --danger: #e5484d;
+  --focus: #3b7be9;
+  --titlebar: #ffffff;
+  --rail: #ffffff;
+  --bar: #ffffff;
+  --overlay: rgb(34 38 47 / 0.34);
+  --grid: rgb(59 123 233 / 0.08);
+  --shade: rgb(30 40 70 / 0.14);
+  --hero-veil: linear-gradient(90deg, rgb(244 246 249 / 0.95) 0%, rgb(244 246 249 / 0.8) 36%, rgb(244 246 249 / 0) 70%);
+  --hero-ink: #22262f;
+  --display-grad: linear-gradient(90deg, #5bc8ef 0%, #3b7be9 100%);
+  --wordmark: linear-gradient(90deg, #5bc8ef 0%, #3b7be9 100%);
+  --sheen: transparent;
+  --console: #2b2f37;
+  color-scheme: light;
+}
+/* Simple tối: nền --dark của ShunguangDecor, giữ xanh / cyan / hồng làm nhấn (xanh sáng hơn để đủ tương phản). */
+html[data-mode="simple"][data-shade="dark"] {
+  --bg: #1b1e24;
+  --bg-2: #15171c;
+  --panel: #23272f;
+  --panel-2: #2b2f37;
+  --panel-hi: #333946;
+  --field: #1f2329;
+  --line: #373d49;
+  --line-2: #4d5565;
+  --text: #eef1f6;
+  --text-2: #b3bac6;
+  --text-3: #8b94a3;
+  --accent: #4d8cf0;
+  --accent-2: #5bc8ef;
+  --accent-3: #e889c1;
+  --accent-ink: #84b2ff;
+  --accent-2-ink: #6fd2f3;
+  --accent-soft: rgb(77 140 240 / 0.16);
+  --accent-2-soft: rgb(91 200 239 / 0.13);
+  --cta: linear-gradient(120deg, #6aa2ff 0%, #3b7be9 55%, #2f66cc 100%);
+  --cta-ink: #ffffff;
+  --success: #29c483;
+  --warning: #e8a23b;
+  --danger: #ff6b70;
+  --focus: #5bc8ef;
+  --titlebar: #1f2329;
+  --rail: #1f2329;
+  --bar: #1f2329;
+  --overlay: rgb(10 12 16 / 0.66);
+  --grid: rgb(91 200 239 / 0.07);
+  --shade: rgb(0 0 0 / 0.4);
+  --hero-veil: linear-gradient(90deg, rgb(27 30 36 / 0.94) 0%, rgb(27 30 36 / 0.72) 38%, rgb(27 30 36 / 0.05) 72%);
+  --hero-ink: #ffffff;
+  --display-grad: linear-gradient(90deg, #5bc8ef 0%, #6aa2ff 100%);
+  --wordmark: linear-gradient(90deg, #5bc8ef 0%, #84b2ff 100%);
+  --sheen: rgb(255 255 255 / 0.025);
+  --console: #15171c;
+  color-scheme: dark;
+}
+
+/* ========== SYNTH 80 — bộ LunaClient-Synth80-V2: gốc là nền tối (giá trị ở :root) ========== */
+/* Synth 80 sáng: nền ánh tím/hồng nhạt, giữ magenta / cyan / amethyst (đậm hơn để đọc được trên nền sáng). */
+html[data-mode="synth80"][data-shade="light"] {
+  --bg: #f8f3fd;
+  --bg-2: #efe5f9;
+  --panel: #ffffff;
+  --panel-2: #f7f0fd;
+  --panel-hi: #f0e4fb;
+  --field: #ffffff;
+  --line: #e4d6f1;
+  --line-2: #c9b1e2;
+  --text: #24173a;
+  --text-2: #5c4c78;
+  --text-3: #8b7ea6;
+  --accent: #d235cc;
+  --accent-2: #12b3ca;
+  --accent-3: #8654de;
+  --accent-ink: #b21fac;
+  --accent-2-ink: #0a8a9d;
+  --accent-soft: rgb(210 53 204 / 0.1);
+  --accent-2-soft: rgb(18 179 202 / 0.1);
+  --cta: linear-gradient(120deg, #ffb8fb 0%, #ed72e8 45%, #a13cbb 100%);
+  --cta-ink: #220b30;
+  --success: #15a273;
+  --warning: #c27c12;
+  --danger: #dd2e66;
+  --focus: #12b3ca;
+  --titlebar: rgb(255 255 255 / 0.94);
+  --rail: #ffffff;
+  --bar: rgb(255 255 255 / 0.96);
+  --overlay: rgb(36 23 58 / 0.34);
+  --grid: rgb(134 84 222 / 0.14);
+  --shade: rgb(36 23 58 / 0.14);
+  --hero-veil: linear-gradient(90deg, rgb(248 243 253 / 0.95) 0%, rgb(248 243 253 / 0.78) 36%, rgb(248 243 253 / 0) 70%);
+  --hero-ink: #24173a;
+  --display-grad: linear-gradient(180deg, #ef48e8 0%, #b12fd0 50%, #8654de 100%);
+  --wordmark: linear-gradient(180deg, #3a2160 0%, #8654de 100%);
+  --sheen: transparent;
+  --console: #1d1530;
+  color-scheme: light;
+}
+
+/* ========== CUTE — bảng màu kit Luna/Tachyon: gốc là nền sáng ========== */
+html[data-mode="cute"][data-shade="light"] {
+  --bg: #fff8fc;
+  --bg-2: #fdeef6;
+  --panel: #ffffff;
+  --panel-2: #fdf3f9;
+  --panel-hi: #fbeaf4;
+  --field: #ffffff;
+  --line: #ecdbe7;
+  --line-2: #dfb9d1;
+  --text: #382a4d;
+  --text-2: #756780;
+  --text-3: #9a8ca2;
+  --accent: #df4d94;
+  --accent-2: #56c6e4;
+  --accent-3: #8554c5;
+  --accent-ink: #c23a7e;
+  --accent-2-ink: #1f8fb0;
+  --accent-soft: rgb(223 77 148 / 0.1);
+  --accent-2-soft: rgb(86 198 228 / 0.14);
+  --cta: linear-gradient(120deg, #ffb3d6 0%, #ef6aa9 45%, #d4458c 100%);
+  --cta-ink: #ffffff;
+  --success: #2f9a75;
+  --warning: #c98a1b;
+  --danger: #d0577a;
+  --focus: #8554c5;
+  --titlebar: rgb(255 255 255 / 0.94);
+  --rail: #ffffff;
+  --bar: rgb(255 255 255 / 0.96);
+  --overlay: rgb(56 42 77 / 0.36);
+  --grid: rgb(223 77 148 / 0.1);
+  --shade: rgb(56 42 77 / 0.12);
+  --hero-veil: linear-gradient(90deg, rgb(255 248 252 / 0.94) 0%, rgb(255 248 252 / 0.78) 36%, rgb(255 248 252 / 0) 70%);
+  --hero-ink: #382a4d;
+  --display-grad: linear-gradient(180deg, #ff8cc4 0%, #df4d94 55%, #8554c5 100%);
+  --wordmark: linear-gradient(180deg, #ff8cc4 0%, #df4d94 55%, #8554c5 100%);
+  --sheen: transparent;
+  --console: #2e2340;
+  color-scheme: light;
+}
+/* Cute tối: đêm mận, hồng và cyan sáng hơn làm nhấn. */
+html[data-mode="cute"][data-shade="dark"] {
+  --bg: #1d1524;
+  --bg-2: #160f1c;
+  --panel: #281d31;
+  --panel-2: #31253c;
+  --panel-hi: #3b2d48;
+  --field: #21182a;
+  --line: #45344f;
+  --line-2: #694f78;
+  --text: #fdf0f7;
+  --text-2: #d8bfd0;
+  --text-3: #a68ea2;
+  --accent: #ff6fb0;
+  --accent-2: #6fd6ef;
+  --accent-3: #b48cf0;
+  --accent-ink: #ff92c6;
+  --accent-2-ink: #86def3;
+  --accent-soft: rgb(255 111 176 / 0.15);
+  --accent-2-soft: rgb(111 214 239 / 0.12);
+  --cta: linear-gradient(120deg, #ffb3d6 0%, #ff6fb0 50%, #d4458c 100%);
+  --cta-ink: #2a1024;
+  --success: #4fd3a0;
+  --warning: #f0b955;
+  --danger: #ff7a9a;
+  --focus: #b48cf0;
+  --titlebar: rgb(29 21 36 / 0.94);
+  --rail: #21182a;
+  --bar: rgb(29 21 36 / 0.96);
+  --overlay: rgb(12 6 16 / 0.66);
+  --grid: rgb(255 111 176 / 0.08);
+  --shade: rgb(0 0 0 / 0.45);
+  --hero-veil: linear-gradient(90deg, rgb(29 21 36 / 0.92) 0%, rgb(29 21 36 / 0.7) 38%, rgb(29 21 36 / 0.04) 72%);
+  --hero-ink: #ffffff;
+  --display-grad: linear-gradient(180deg, #ffc2de 0%, #ff6fb0 55%, #b48cf0 100%);
+  --wordmark: linear-gradient(180deg, #ffc2de 0%, #ff6fb0 55%, #b48cf0 100%);
+  --sheen: rgb(255 255 255 / 0.03);
+  --console: #160f1c;
+  color-scheme: dark;
+}
+
+/* Đổi chủ đề / sáng tối: chuyển màu mượt ~0,4 s (store.tsx bật lớp theme-anim trong lúc đổi). */
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease,
+    fill 0.4s ease !important;
+}
+
+/* ------------------------------ Nền tảng ------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  cursor: default;
+}
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+a {
+  color: var(--accent-2-ink);
+  text-decoration: none;
+}
+img {
+  display: block;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+::selection {
+  background: var(--accent-soft);
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* "Giảm chuyển động" trong tab Giao diện: tắt chuyển cảnh + animation trang trí (vòng xoay đang tải vẫn chạy).
+   iteration-count 1 để animation lặp vô hạn không thành nhấp nháy (lỗi "giật" 21/10). */
+html[data-reduce="true"] *:not(.spinner),
+html[data-reduce="true"] *::before,
+html[data-reduce="true"] *::after {
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* "Giao diện nhẹ" (máy yếu / WebView2 vẽ bằng CPU): bỏ mọi lớp trang trí có đánh dấu data-deco và bóng chữ, cộng với
+   luật giảm chuyển động ở trên (store đặt data-reduce kèm theo). KHÔNG tắt box-shadow: giao diện vẽ viền thẻ/nút bằng
+   `inset 0 0 0 1px` (rẻ), tắt đi là mất hết viền. */
+html[data-lite="true"] [data-deco] {
+  display: none !important;
+}
+html[data-lite="true"] *,
+html[data-lite="true"] *::before,
+html[data-lite="true"] *::after {
+  text-shadow: none !important;
+}
+
+/* ------------------------------ Chữ ------------------------------ */
+
+/* Nhãn phụ nhỏ in hoa có vạch dẫn (eyebrow). */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-2-ink);
+}
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+/* Chữ Latin trang trí (số, mã phiên bản, wordmark) — font display, không bao giờ có dấu tiếng Việt. */
+.latin {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+.section-title::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.section-title small {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+/* Hàng tiêu đề khối: tiêu đề + vạch kẻ chạy dài + hành động bên phải. */
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 14px;
+}
+.sec-head::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+.sec-head > :not(.section-title) {
+  order: 2;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-2-ink);
+  white-space: nowrap;
+}
+.link:hover {
+  color: var(--text);
+}
+.link .glyph {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--t-hover) var(--out);
+}
+.link:hover .glyph {
+  transform: translateX(3px);
+}
+
+/* ------------------------------ Nút ------------------------------ */
+/* Góc vát dưới-phải; viền 1px vẽ bằng inset box-shadow + đường chéo ở góc vẽ bằng lớp nền (không cần ::after).
+   Rê chuột: lớp màu trượt vào từ trái (::before, transform), nút nhích lên 1px. */
+.btn {
+  --c: var(--cut-s);
+  --bc: var(--line);
+  --fill: var(--panel-2);
+  --sweep: var(--panel-hi);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 15px;
+  border: 0;
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 1px), var(--bc) calc(50% - 1px), var(--bc) 50%, transparent 50%)
+      100% 100% / var(--c) var(--c) no-repeat,
+    var(--fill);
+  box-shadow: inset 0 0 0 1px var(--bc);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    transform var(--t-hover) var(--out),
+    box-shadow var(--t-hover),
+    color var(--t-hover);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sweep);
+  transform: translateX(-101%);
+  transition: transform 0.45s var(--out);
+}
+.btn:hover:not(:disabled) {
+  --bc: var(--accent-2);
+  transform: translateY(-1px);
+}
+.btn:hover:not(:disabled)::before {
+  transform: none;
+}
+.btn:active:not(:disabled) {
+  transform: none;
+}
+.btn:disabled {
+  opacity: 0.45;
+}
+.btn:focus-visible {
+  outline: none;
+  --bc: var(--focus);
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+.btn svg,
+.btn .glyph {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.btn .art {
+  width: 20px;
+  height: 20px;
+  margin-left: -3px;
+}
+
+.btn-primary {
+  --bc: transparent;
+  --fill: var(--accent);
+  --sweep: rgb(255 255 255 / 0.18);
+  background: var(--cta);
+  color: var(--cta-ink);
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) {
+  --bc: transparent;
+  color: var(--cta-ink);
+}
+.btn-ghost {
+  --fill: transparent;
+  --bc: transparent;
+}
+.btn-ghost:hover:not(:disabled) {
+  --bc: var(--line-2);
+}
+.btn-danger {
+  --bc: color-mix(in srgb, var(--danger) 55%, transparent);
+  --fill: color-mix(in srgb, var(--danger) 10%, transparent);
+  --sweep: color-mix(in srgb, var(--danger) 26%, transparent);
+  color: var(--danger);
+}
+.btn-danger:hover:not(:disabled) {
+  --bc: var(--danger);
+  color: var(--text);
+}
+.btn-sm {
+  --c: 6px;
+  height: 28px;
+  padding: 0 11px;
+  font-size: 11.5px;
+}
+.btn-sm svg,
+.btn-sm .glyph {
+  width: 13px;
+  height: 13px;
+}
+.btn-icon {
+  width: 34px;
+  padding: 0;
+}
+.btn-icon.btn-sm {
+  width: 28px;
+}
+
+/* Nút lớn 2 tầng chữ kiểu "join" của web miHoYo: lớp màu trượt sang phải lộ nền tối, mũi tên ››› chạy vòng. */
+.jb {
+  --c: 12px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 52px;
+  min-width: 186px;
+  padding: 0 58px 0 20px;
+  border: 0;
+  background: var(--panel-hi);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+  color: var(--cta-ink);
+  text-align: left;
+  white-space: nowrap;
+  transition: color 0.45s var(--out);
+}
+.jb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cta);
+  transition: transform 0.6s var(--out);
+}
+.jb:hover:not(:disabled) {
+  color: var(--text);
+}
+.jb:hover:not(:disabled)::before {
+  transform: translateX(101%);
+}
+.jb > * {
+  position: relative;
+}
+.jb b {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+.jb i {
+  order: -1;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.26em;
+  opacity: 0.8;
+}
+.jb .chev {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 32px;
+  height: 18px;
+  margin-top: -9px;
+  overflow: hidden;
+}
+.jb .chev span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: 600 24px/16px var(--font);
+  letter-spacing: -4px;
+  white-space: nowrap;
+  animation: chev 2.2s linear infinite;
+}
+@keyframes chev {
+  0% {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  45% {
+    transform: translateX(26px);
+    opacity: 0;
+  }
+  45.01% {
+    transform: translateX(-22px);
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+}
+.jb:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+.jb:disabled {
+  cursor: wait;
+}
+
+/* ------------------------------ Ô nhập ------------------------------ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.field > label,
+.label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.hint {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+/* Ô nhập vuông, viền mảnh, gạch chân sáng khi focus (không dùng clip-path để vòng focus không bị cắt). */
+.input,
+.select {
+  height: 36px;
+  width: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+  outline: none;
+  font-size: 13px;
+  user-select: text;
+  transition: box-shadow var(--t-hover);
+}
+.input:hover,
+.select:hover {
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.input:focus,
+.select:focus {
+  box-shadow:
+    inset 0 0 0 1px var(--accent-2),
+    inset 0 -2px 0 var(--accent-2);
+}
+.input:disabled,
+.select:disabled {
+  opacity: 0.55;
+}
+.input::placeholder {
+  color: var(--text-3);
+}
+.select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 32px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-2) 50%),
+    linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) 50%,
+    calc(100% - 12px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.select option {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Thanh trượt: rãnh mảnh, phần đã chọn tô cyan (--p do component đặt), núm hình thoi. */
+.range {
+  --p: 50%;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-2) var(--p), var(--line) var(--p));
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  background: var(--text);
+  box-shadow: 0 0 0 3px var(--accent);
+  transform: rotate(45deg);
+  transition: transform var(--t-hover) var(--out);
+}
+.range:hover::-webkit-slider-thumb {
+  transform: rotate(45deg) scale(1.15);
+}
+
+/* Công tắc: khung vát, núm vuông trượt (transform), có chữ BẬT / TẮT — không chỉ dựa vào màu. */
+.switch {
+  --c: 6px;
+  position: relative;
+  width: 54px;
+  height: 24px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+  transition:
+    background-color var(--t-hover),
+    box-shadow var(--t-hover);
+}
+.switch::before {
+  content: "TẮT";
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  background: var(--text-3);
+  transition:
+    transform var(--t-panel) var(--ov),
+    background-color var(--t-hover);
+}
+.switch:hover {
+  box-shadow: inset 0 0 0 1px var(--accent-2);
+}
+.switch[aria-checked="true"] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.switch[aria-checked="true"]::before {
+  content: "BẬT";
+  right: auto;
+  left: 8px;
+  color: var(--accent-ink);
+}
+.switch[aria-checked="true"]::after {
+  transform: translateX(30px);
+  background: var(--accent);
+}
+.switch:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+
+/* Ô chọn / nút radio của trình duyệt vẽ lại cho cùng ngôn ngữ (vuông, radio hình thoi). */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  cursor: pointer;
+  transition:
+    box-shadow var(--t-hover),
+    background-color var(--t-hover);
+}
+input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  margin: 1px;
+  transform: rotate(45deg);
+}
+input[type="checkbox"]:hover,
+input[type="radio"]:hover {
+  box-shadow: inset 0 0 0 1px var(--accent-2);
+}
+input[type="checkbox"]:checked {
+  background: var(--accent);
+  box-shadow: none;
+}
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--cta-ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+input[type="radio"]:checked {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+input[type="radio"]:checked::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: var(--accent);
+}
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Nhóm nút chọn một: khung chung viền mảnh, mục đang chọn có nền nhấn + gạch dưới. */
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.seg button {
+  position: relative;
+  height: 28px;
+  padding: 0 13px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-weight: 500;
+  font-size: 12px;
+  white-space: nowrap;
+  transition:
+    color var(--t-hover),
+    background-color var(--t-hover);
+}
+.seg button::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--out);
+}
+.seg button:hover:not(:disabled) {
+  color: var(--text);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.seg button[aria-pressed="true"]::after {
+  transform: none;
+}
+.seg button:disabled {
+  opacity: 0.5;
+}
+
+/* ------------------------------ Khối ------------------------------ */
+
+/* Thẻ: góc vát trên-phải, viền 1px (inset) + đường chéo ở góc, ánh sáng mảnh phía trên. */
+.card {
+  --c: var(--cut);
+  --bc: var(--line);
+  position: relative;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--bc) calc(50% - 1px), var(--bc) 50%, transparent 50%)
+      100% 0 / var(--c) var(--c) no-repeat,
+    linear-gradient(180deg, var(--sheen), transparent 42%),
+    var(--panel);
+  box-shadow: inset 0 0 0 1px var(--bc);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  transition: box-shadow var(--t-hover);
+}
+/* Khối lớn: thêm vạch nhấn ở góc trên-trái + đệm. */
+.panel {
+  padding: 18px 20px 20px;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+}
+/* Thẻ bấm được: viền sáng khi rê. */
+.hov:hover {
+  --bc: color-mix(in srgb, var(--accent-2) 60%, transparent);
+}
+
+.chip {
+  --c: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 8px;
+  background: var(--panel-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+  color: var(--text-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.chip svg {
+  width: 11px;
+  height: 11px;
+}
+.chip-accent {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent-ink);
+}
+.chip-success {
+  background: color-mix(in srgb, var(--success) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 38%, transparent);
+  color: var(--success);
+}
+.chip-warning {
+  background: color-mix(in srgb, var(--warning) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warning) 38%, transparent);
+  color: var(--warning);
+}
+.chip-danger {
+  background: color-mix(in srgb, var(--danger) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 38%, transparent);
+  color: var(--danger);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 24px;
+  padding: 0 10px;
+  background: var(--panel-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pill-mint {
+  color: var(--success);
+}
+.pill-mint::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--success);
+  transform: rotate(45deg);
+}
+
+/* ------------------------------ Trang ------------------------------ */
+
+.page {
+  position: relative;
+  /* Khung truy vấn cho các lưới bên trong (@container page): tự xếp 1 cột khi vùng nội dung hẹp,
+     vd. khi cửa sổ nhỏ. */
+  container: page / inline-size;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 24px 30px 40px;
+}
+.page > * {
+  position: relative;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Các khối của trang trượt lên lần lượt khi đổi tab. */
+.page > :not([data-static]) {
+  animation: rise 0.6s var(--out) both;
+}
+.page > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.page > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.page > :nth-child(4) {
+  animation-delay: 170ms;
+}
+.page > :nth-child(5) {
+  animation-delay: 210ms;
+}
+.page > :nth-child(n + 6) {
+  animation-delay: 250ms;
+}
+.page > * + * {
+  margin-top: 22px;
+}
+.page-sub {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Trạng thái trống: Aurora (Cute) hoặc icon pha lê (Simple) phía trên lời nhắn. */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px 20px 34px;
+  color: var(--text-3);
+  text-align: center;
+}
+.empty::before {
+  content: "";
+  width: 92px;
+  height: 92px;
+  background: url("/ui/art/chibi_06_thinking.webp") center / contain no-repeat;
+}
+.empty:has(.spinner)::before {
+  background-image: url("/ui/art/chibi_48_loading.webp");
+}
+html[data-mode="synth80"] .empty::before {
+  width: 64px;
+  height: 64px;
+  background-image: url("/synth/icons/ui_search.webp");
+  animation: bob 6s ease-in-out infinite;
+}
+html[data-mode="synth80"] .empty:has(.spinner)::before {
+  background-image: url("/synth/icons/ui_settings.webp");
+  animation: spin 4s linear infinite;
+}
+.empty svg {
+  display: none;
+}
+
+/* Glyph một màu của bộ asset (component Glyph): SVG làm mask, màu theo chữ. */
+.glyph {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+/* Icon minh hoạ (component Art): ảnh màu nguyên khối. */
+.art {
+  display: inline-block;
+  flex: none;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+/* Simple: glyph nét trong ô vát nền nhạt (phong cách ShunguangDecor). */
+.art-glyph {
+  display: inline-grid;
+  place-items: center;
+  background: var(--accent-soft);
+  clip-path: polygon(0 0, calc(100% - var(--c, 6px)) 0, 100% var(--c, 6px), 100% 100%, 0 100%);
+  color: var(--accent-ink);
+}
+.spinner {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.muted {
+  color: var(--text-2);
+}
+.faint {
+  color: var(--text-3);
+}
+.mono {
+  font-family: var(--mono);
+  user-select: text;
+}
+
+/* Dấu chữ thập trang trí ở góc khối (kiểu web miHoYo). */
+.cross {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--line-2), var(--line-2)) center / 9px 1px no-repeat,
+    linear-gradient(var(--line-2), var(--line-2)) center / 1px 9px no-repeat;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+

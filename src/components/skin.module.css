@@ -1,0 +1,41 @@
+/* Mặt nhân vật (SkinHead): ô vát góc trên-phải như các khối khác. */
+.head {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+  overflow: hidden;
+  background: var(--panel-2);
+  clip-path: polygon(0 0, calc(100% - var(--size) * 0.24) 0, 100% calc(var(--size) * 0.24), 100% 100%, 0 100%);
+}
+.face,
+.hat {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  /* Ảnh 64px → phóng 8 lần kích thước mặt */
+  background-size: calc(var(--size) * 8) calc(var(--size) * 8);
+  image-rendering: pixelated;
+}
+.face {
+  background-position: calc(var(--size) * -1) calc(var(--size) * -1);
+}
+.hat {
+  background-position: calc(var(--size) * -5) calc(var(--size) * -1);
+}
+.letter {
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--size) * 0.46);
+  background: linear-gradient(135deg, var(--accent), var(--accent-3));
+}
+.letter[data-model="slim"] {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+}
+.empty {
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  background: transparent;
+}

@@ -1,0 +1,122 @@
+/* ------------------------------ Màn hình chờ / đang cập nhật ------------------------------ */
+
+.splash,
+.updateScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 60%, color-mix(in srgb, var(--accent-3) 22%, transparent), transparent 70%),
+    var(--bg);
+}
+.splashLogo {
+  width: 92px;
+  height: 92px;
+  background: url("/synth/brand/crystal.webp") center / contain no-repeat;
+  animation: bob 4s ease-in-out infinite;
+}
+/* Chữ nền Latin chỉ có viền phía sau logo. */
+.splashWord {
+  position: absolute;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: 150px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent-3) 30%, transparent);
+  animation: wordIn 1.2s var(--ov) both;
+}
+.splash > :not(.splashWord),
+.updateScreen > :not(.splashWord) {
+  position: relative;
+}
+.splashBar {
+  position: relative;
+  width: 180px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+.splashBar span {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  animation: slide 1.1s ease-in-out infinite;
+}
+.splashBar span.barFill {
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+  animation: none;
+  transition: transform 0.2s linear;
+}
+.updateText {
+  color: var(--text-2);
+  text-align: center;
+}
+.splashError {
+  max-width: 420px;
+  color: var(--danger);
+  text-align: center;
+}
+
+/* ------------------------------ Có gì mới ------------------------------ */
+.notesTitle {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.notes {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+}
+.notes li {
+  position: relative;
+  padding-left: 18px;
+}
+.notes li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+}

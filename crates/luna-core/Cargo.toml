@@ -1,0 +1,49 @@
+[package]
+name = "luna-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lõi launcher LunaClient/TachyonClient: tải game, Java, loader, tài khoản, mod, quét mod độc hại"
+
+[dependencies]
+tokio.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+futures.workspace = true
+log.workspace = true
+sha1 = "0.10"
+sha2 = "0.10"
+md-5 = "0.10"
+hex = "0.4"
+uuid = { version = "1", features = ["v4", "serde"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+directories = "6"
+fastnbt = "2"
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.22"
+memchr = "2"
+hickory-resolver = "0.26"
+discord-rich-presence = "1.1"
+# Horizon: xác minh chữ ký Ed25519 của bản phát hành + giải nén .tar.gz (bản Linux).
+ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+tar = { version = "0.4", default-features = false }
+flate2 = "1"
+# Mã QR đăng nhập Microsoft (chỉ xuất SVG, không kéo thư viện ảnh).
+# Mod Horizon: đọc horizon-mod.toml.
+toml = "1"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+
+[target.'cfg(not(windows))'.dependencies]
+aes-gcm = "0.10"
+# rustls thay OpenSSL: AppImage/.deb chạy được trên mọi distro, không phụ thuộc phiên bản libssl.
+reqwest = { workspace = true, features = ["rustls"] }
+
+[target.'cfg(windows)'.dependencies]
+reqwest = { workspace = true, features = ["native-tls"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_Threading"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+tempfile = "3"

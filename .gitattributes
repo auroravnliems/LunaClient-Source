@@ -1,0 +1,4 @@
+# Dữ liệu mẫu có chữ ký: giữ nguyên từng byte, không đổi LF/CRLF khi checkout trên Windows.
+crates/luna-core/tests/fixtures/** -text
+# Script shell chạy trên Linux/VPS/Docker: luôn LF (CRLF làm bash lỗi "pipefail: invalid option name").
+*.sh text eol=lf

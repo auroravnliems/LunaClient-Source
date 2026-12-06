@@ -1,0 +1,109 @@
+# Build LunaClient cho Windows, Linux, macOS (Apple Silicon + Intel) trên máy GitHub.
+# - Bấm "Run workflow" (Actions) để build thử: gói nằm ở Artifacts của lần chạy.
+# - Đẩy tag v* (vd. v0.6.0) để build + tạo GitHub Release kèm các gói.
+# Gói ở đây KHÔNG ký cập nhật (khoá ký chỉ ở máy người phát hành; scripts/publish-release.ps1 ký khi đưa lên
+# luna.asgmc.net) và macOS chỉ ký ad-hoc (chưa có Apple Developer ID: lần đầu mở bấm chuột phải → Mở).
+# Horizon bản Luna không nhúng vào gói: launcher tải theo manifest đã ký ở luna.asgmc.net.
+name: Build LunaClient
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows-x64
+            os: windows-latest
+            bundles: nsis
+            config: '{"bundle":{"createUpdaterArtifacts":false}}'
+          - name: linux-x64
+            os: ubuntu-22.04
+            bundles: deb,rpm,appimage
+            config: '{"bundle":{"createUpdaterArtifacts":false}}'
+          - name: macos-arm64
+            os: macos-latest
+            target: aarch64-apple-darwin
+            bundles: app,dmg
+            config: '{"bundle":{"createUpdaterArtifacts":false,"macOS":{"signingIdentity":"-"}}}'
+          - name: macos-x64
+            os: macos-latest
+            target: x86_64-apple-darwin
+            bundles: app,dmg
+            config: '{"bundle":{"createUpdaterArtifacts":false,"macOS":{"signingIdentity":"-"}}}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      # rust-toolchain.toml ghim bản Windows MSVC (máy dev) và .cargo/config.toml đặt target-dir kiểu Windows → ghi đè.
+      RUSTUP_TOOLCHAIN: "1.99.1"
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+      NEXT_TELEMETRY_DISABLED: "1"
+      APPIMAGE_EXTRACT_AND_RUN: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Rust 1.99.1
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          if [ -n "${{ matrix.target }}" ]; then rustup target add --toolchain 1.99.1 "${{ matrix.target }}"; fi
+      - name: Thư viện hệ thống (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev \
+            libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf rpm
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.name }}
+          workspaces: ". -> target"
+      - run: npm ci --no-audit --no-fund
+      - name: Build
+        run: |
+          args=(--bundles "${{ matrix.bundles }}" --config '${{ matrix.config }}')
+          if [ -n "${{ matrix.target }}" ]; then args+=(--target "${{ matrix.target }}"); fi
+          npx tauri build "${args[@]}"
+      - name: Gom gói
+        run: |
+          mkdir -p dist
+          if [ -n "${{ matrix.target }}" ]; then B="target/${{ matrix.target }}/release/bundle"; else B="target/release/bundle"; fi
+          find "$B" -maxdepth 2 -type f \( -name '*.exe' -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.dmg' \) \
+            -exec cp -v {} dist/ \;
+          # .app là thư mục: nén lại (dmg đã chứa .app, file này cho ai cần kéo thả thẳng).
+          if [ -d "$B/macos" ]; then (cd "$B/macos" && ditto -c -k --keepParent *.app "$GITHUB_WORKSPACE/dist/LunaClient-${{ matrix.name }}.app.zip"); fi
+          ls -la dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LunaClient-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* --repo "${GITHUB_REPOSITORY}" \
+            --title "LunaClient ${GITHUB_REF_NAME}" \
+            --notes "Bản build tự động. Windows: chạy file -setup.exe. Linux: .deb / .rpm / .AppImage. macOS: mở .dmg, kéo LunaClient vào Applications; lần đầu chuột phải → Mở (chưa ký Apple)."

@@ -1,0 +1,157 @@
+/* Tủ đồ cosmetics (Wardrobe.tsx). */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--accent-2);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 12px;
+}
+.item {
+  --c: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  text-align: left;
+  color: inherit;
+  background: var(--panel);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  cursor: pointer;
+  transition: box-shadow var(--t-hover), transform var(--t-hover);
+}
+.item:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transform: translate3d(0, -2px, 0);
+}
+.item[data-wearing="true"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent),
+    inset 0 -3px 0 var(--accent);
+}
+.item[data-locked="true"] {
+  cursor: not-allowed;
+}
+.item[data-locked="true"] .preview img {
+  filter: grayscale(0.7) brightness(0.7);
+}
+.preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 8;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), var(--field);
+}
+.preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.anim {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--on-accent, #fff);
+  background: var(--accent-2);
+}
+.meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.meta strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.meta small {
+  color: var(--text-3, var(--text-2));
+}
+.meta small[data-access="plus"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+.state {
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+  color: var(--accent);
+}
+.item[data-locked="true"] .state {
+  color: var(--text-2);
+}
+
+/* Nhân vật 3D bên trái, danh sách bên phải (hẹp thì xếp chồng). */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+.stage {
+  --c: 14px;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+}
+.canvas {
+  height: clamp(300px, 52vh, 460px);
+  background:
+    radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%),
+    radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%),
+    var(--field);
+}
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--line);
+}
+.caption strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.caption small {
+  color: var(--text-3, var(--text-2));
+}
+.side {
+  min-width: 0;
+}
+.cell {
+  display: flex;
+}
+.cell > .item {
+  flex: 1;
+}

@@ -1,0 +1,19 @@
+# Glyph mẫu cho plugin Nexo — dùng cùng ảnh icon của LunaClientDetector.
+#
+# Cách dùng:
+#   1. Chép icon.png (assets/lunaclient_icon/textures/font/icon.png trong resource pack mẫu)
+#      vào thư mục pack của Nexo, ví dụ: plugins/Nexo/pack/external_packs/...  hoặc
+#      plugins/Nexo/pack/assets/lunaclient_icon/textures/font/icon.png
+#   2. Chép file này vào plugins/Nexo/glyphs/lunaclient.yml rồi chạy /nexo reload all
+#   3. Giữ nguyên char "" — đây là ký tự mà client LunaClient cũng vẽ thành logo,
+#      và là ký tự mà placeholder %lunaclient_icon% trả về.
+#
+# Nếu Nexo báo không tìm thấy texture, hãy chỉnh lại đường dẫn "texture" cho đúng
+# với vị trí bạn đặt ảnh (theo tài liệu Nexo của phiên bản bạn đang dùng).
+lunaclient_icon:
+  texture: "lunaclient_icon:font/icon.png"
+  ascent: 8
+  height: 9
+  char: ""
+  chat:
+    placeholders: [":lunaclient:"]

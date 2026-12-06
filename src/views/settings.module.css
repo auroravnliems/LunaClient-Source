@@ -1,0 +1,168 @@
+/* Trang Cài đặt (Settings.tsx): mục lục dính bên trái + các khối. */
+.layout {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.index {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 1px;
+  box-shadow: inset 1px 0 0 var(--line);
+}
+.index button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: 12.5px;
+  text-align: left;
+  transition: color 0.3s;
+}
+.index button::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform 0.4s var(--ov);
+}
+.index button:hover {
+  color: var(--text);
+}
+.index button[aria-current="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+.index button[aria-current="true"]::before {
+  transform: none;
+}
+.index i {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+.index button[aria-current="true"] i {
+  color: var(--accent-2-ink);
+}
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.section {
+  scroll-margin-top: 8px;
+}
+.secHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.secHead h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.secIcon {
+  transition: transform 0.4s var(--ov);
+}
+.section:hover .secIcon {
+  transform: rotate(-6deg) scale(1.06);
+}
+.secNo {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--accent-2-ink);
+}
+.secNo i {
+  font-style: normal;
+  color: var(--text-3);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+}
+.row + .row {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--line) 60%, transparent);
+}
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.rowText strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.rowText span {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+.rowControl {
+  flex: none;
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.aboutVer {
+  font-size: 14px;
+  color: var(--text);
+}
+.aboutVer b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-ink);
+}
+.horizon {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 12px 14px;
+  background: var(--accent-2-soft);
+  box-shadow: inset 3px 0 0 var(--accent-2);
+  line-height: 1.6;
+}
+.notice {
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: pre-line;
+}
+
+@container page (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .index {
+    display: none;
+  }
+}

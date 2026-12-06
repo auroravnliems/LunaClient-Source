@@ -1,0 +1,191 @@
+/* Trang Phiên bản (Instances.tsx). */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+}
+.search {
+  position: relative;
+  width: 300px;
+}
+.search svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -7.5px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.search :global(.input) {
+  padding-left: 34px;
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 14px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  animation: rise 0.6s var(--out) both;
+  cursor: pointer;
+}
+.card[data-active="true"] {
+  --bc: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+/* Dải đầu thẻ: số phiên bản Latin khổng lồ chỉ có viền phía sau, loader, tên, icon minh hoạ. */
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 14px 16px;
+  overflow: hidden;
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--accent-3) 22%, transparent), transparent 70%),
+    color-mix(in srgb, var(--panel-2) 70%, transparent);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.card[data-loader="horizon"] .banner {
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 70%),
+    color-mix(in srgb, var(--panel-2) 70%, transparent);
+}
+.ver {
+  position: absolute;
+  right: 66px;
+  bottom: -14px;
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent-2) 30%, transparent);
+  pointer-events: none;
+  transition: transform 0.6s var(--out);
+}
+.card:hover .ver {
+  transform: translate3d(-10px, 0, 0);
+}
+.bannerText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.bannerText strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.bannerText span {
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+.bannerArt {
+  position: relative;
+  transition: transform 0.25s var(--out);
+}
+.card:hover .bannerArt {
+  transform: translate3d(0, -2px, 0) rotate(-3deg) scale(1.09);
+}
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 12px 16px 4px;
+}
+.details div {
+  min-width: 0;
+  padding-right: 8px;
+}
+.details div + div {
+  padding-left: 12px;
+  box-shadow: inset 1px 0 0 var(--line);
+}
+.details dt {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.details dd {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px 14px;
+  cursor: default;
+}
+
+/* Hộp thoại tuỳ chỉnh */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.toggleRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.toggleRow > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.toggleRow strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.horizonNote {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--accent-2-soft);
+  box-shadow: inset 3px 0 0 var(--accent-2);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.notice {
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: pre-line;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+
+@container page (max-width: 520px) {
+  .details {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px;
+  }
+  .details div:nth-child(3) {
+    padding-left: 0;
+    box-shadow: none;
+  }
+}

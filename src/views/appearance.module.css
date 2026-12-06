@@ -1,0 +1,346 @@
+/* Trang Giao diện (Appearance.tsx). */
+
+/* Ba ô chế độ: mỗi ô có bản xem trước bố cục thu nhỏ vẽ bằng màu của chính chế độ đó. */
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.mode {
+  --c: 14px;
+  --bc: var(--line);
+  --m-bg: #090713;
+  --m-panel: #171125;
+  --m-a: #ef48e8;
+  --m-b: #55edff;
+  --m-text: #f6f2ff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 12px 14px;
+  border: 0;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--bc) calc(50% - 1px), var(--bc) 50%, transparent 50%)
+      100% 0 / var(--c) var(--c) no-repeat,
+    var(--panel);
+  box-shadow: inset 0 0 0 1px var(--bc);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  color: var(--text);
+  text-align: left;
+  transition:
+    transform var(--t-hover) var(--out),
+    box-shadow var(--t-hover);
+}
+.modes[data-shade="light"] .mode[data-mode="synth80"] {
+  --m-bg: #f8f3fd;
+  --m-panel: #ffffff;
+  --m-a: #d235cc;
+  --m-b: #12b3ca;
+  --m-text: #24173a;
+}
+.mode[data-mode="simple"] {
+  --m-bg: #1b1e24;
+  --m-panel: #2b2f37;
+  --m-a: #4d8cf0;
+  --m-b: #5bc8ef;
+  --m-text: #eef1f6;
+}
+.modes[data-shade="light"] .mode[data-mode="simple"] {
+  --m-bg: #f4f6f9;
+  --m-panel: #ffffff;
+  --m-a: #3b7be9;
+  --m-b: #5bc8ef;
+  --m-text: #22262f;
+}
+.mode[data-mode="cute"] {
+  --m-bg: #1d1524;
+  --m-panel: #31253c;
+  --m-a: #ff6fb0;
+  --m-b: #6fd6ef;
+  --m-text: #fdf0f7;
+}
+.modes[data-shade="light"] .mode[data-mode="cute"] {
+  --m-bg: #fff8fc;
+  --m-panel: #ffffff;
+  --m-a: #df4d94;
+  --m-b: #56c6e4;
+  --m-text: #382a4d;
+}
+.mode:hover:not(:disabled) {
+  --bc: var(--accent-2);
+  transform: translateY(-2px);
+}
+.mode[aria-checked="true"] {
+  --bc: var(--accent);
+  box-shadow:
+    inset 0 0 0 1px var(--bc),
+    inset 0 0 24px -10px var(--accent);
+}
+.mode:disabled {
+  cursor: wait;
+}
+.preview {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 34px;
+  grid-template-rows: 8px 54px 22px;
+  gap: 5px;
+  height: 110px;
+  padding: 7px;
+  overflow: hidden;
+  background: var(--m-bg);
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.25);
+}
+.preview i {
+  display: block;
+}
+.pvTitle {
+  grid-column: 1 / -1;
+  background: color-mix(in srgb, var(--m-panel) 80%, var(--m-text) 6%);
+}
+.pvHero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding-left: 8px;
+  background: linear-gradient(110deg, var(--m-panel) 30%, color-mix(in srgb, var(--m-a) 55%, var(--m-panel)) 100%);
+  box-shadow: inset 0 -2px 0 var(--m-a);
+}
+.pvHero i:first-child {
+  width: 46%;
+  height: 7px;
+  background: var(--m-text);
+  opacity: 0.85;
+}
+.pvHero i:last-child {
+  width: 26%;
+  height: 9px;
+  background: var(--m-a);
+}
+.pvCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.pvCards i {
+  background: var(--m-panel);
+  box-shadow: inset 2px 0 0 var(--m-b);
+}
+.pvRail {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 4px;
+  background: var(--m-panel);
+}
+.pvRail i {
+  height: 5px;
+  background: color-mix(in srgb, var(--m-text) 30%, transparent);
+}
+.pvRail i:first-child {
+  background: var(--m-a);
+}
+.mode:hover .pvHero i:last-child {
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    transform: scaleX(1.25);
+    transform-origin: left;
+  }
+}
+.modeText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px;
+}
+.modeText i {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--accent-2-ink);
+}
+.modeText strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.modeText small {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.modeCheck {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  color: var(--cta-ink);
+  transform: scale(0) rotate(-45deg);
+  transition: transform 0.4s var(--ov);
+}
+.modeCheck :global(.glyph) {
+  width: 13px;
+  height: 13px;
+}
+.mode[aria-checked="true"] .modeCheck {
+  transform: none;
+}
+
+/* Khối cài đặt */
+.card {
+  display: flex;
+  flex-direction: column;
+}
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+}
+.setting + .setting {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--line) 60%, transparent);
+}
+.settingText {
+  flex: 1;
+  min-width: 0;
+}
+.settingText b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.settingText p {
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+.settingControl {
+  flex: none;
+}
+.moons {
+  display: flex;
+  gap: 8px;
+}
+.moon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 78px;
+  padding: 8px 4px 6px;
+  border: 0;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-2);
+  transition: box-shadow var(--t-hover);
+}
+.moon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  transition: transform 0.4s var(--ov);
+}
+.moon small {
+  font-size: 10.5px;
+}
+.moon:hover {
+  box-shadow: inset 0 0 0 1px var(--accent-2);
+}
+.moon:hover img {
+  transform: rotate(-8deg) scale(1.08);
+}
+.moon[aria-checked="true"] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--text);
+}
+
+/* Bộ sưu tập nền */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+.bg {
+  --c: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--panel-2);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  color: var(--text-2);
+  text-align: left;
+}
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+  transition: box-shadow var(--t-hover);
+}
+.bg img {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  transition: transform 0.6s var(--out);
+}
+.bg span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px 8px;
+  font-size: 11.5px;
+}
+.bg em {
+  margin-left: auto;
+  padding: 1px 5px;
+  font-size: 9.5px;
+  font-style: normal;
+  background: var(--accent-2-soft);
+  color: var(--accent-2-ink);
+}
+.bg:hover img {
+  transform: scale(1.06);
+}
+.bg:hover::after {
+  box-shadow: inset 0 0 0 1px var(--accent-2);
+}
+.bg[aria-checked="true"] {
+  color: var(--text);
+}
+.bg[aria-checked="true"]::after {
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    inset 0 -3px 0 var(--accent);
+}
+
+/* Hàng tiêu đề chủ đề + công tắc Sáng / Tối */
+.shadeRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.shadeRow :global(.seg) button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.shadeRow :global(.glyph) {
+  width: 13px;
+  height: 13px;
+}

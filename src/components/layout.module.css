@@ -1,0 +1,747 @@
+/* Khung app (bố cục Synth 80): thanh tiêu đề trên cùng, nội dung trái, cột điều hướng PHẢI, thanh công cụ dưới. */
+
+.app {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rail-w);
+  grid-template-rows: var(--titlebar-h) minmax(0, 1fr) var(--bar-h);
+  grid-template-areas:
+    "title title"
+    "main rail"
+    "bar bar";
+  height: 100vh;
+  overflow: hidden;
+}
+.main {
+  grid-area: main;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  z-index: 1;
+}
+
+/* ------------------------------ Nền trang trí ------------------------------ */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Simple: sao + chân trời synth mờ ở đáy + lưới phối cảnh trôi chậm. */
+:global(html[data-mode="synth80"]) .backdrop {
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 34% 8%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(1.5px 1.5px at 58% 22%, rgb(85 237 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 74% 12%, rgb(255 255 255 / 0.4), transparent 60%),
+    radial-gradient(1px 1px at 88% 30%, rgb(239 72 232 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 22% 40%, rgb(255 255 255 / 0.25), transparent 60%),
+    radial-gradient(ellipse 70% 40% at 60% 100%, rgb(134 84 222 / 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 0% 0%, rgb(239 72 232 / 0.08), transparent 70%);
+}
+.horizon {
+  position: absolute;
+  left: 0;
+  right: var(--rail-w);
+  bottom: var(--bar-h);
+  height: 46%;
+  opacity: 0.16;
+  object-fit: cover;
+  object-position: 50% 78%;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 70%);
+  mask-image: linear-gradient(180deg, transparent, #000 70%);
+}
+:global(html[data-shade="light"]) .horizon {
+  opacity: 0.1;
+}
+.grid {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: calc(var(--bar-h) - 40px);
+  height: 260px;
+  transform: perspective(320px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%);
+  mask-image: linear-gradient(180deg, transparent, #000 60%);
+}
+.grid::before {
+  content: "";
+  position: absolute;
+  inset: -40px 0 0;
+  background:
+    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(180deg, var(--grid) 0 1px, transparent 1px 40px);
+  animation: gridRun 6s linear infinite;
+}
+@keyframes gridRun {
+  to {
+    transform: translate3d(0, 40px, 0);
+  }
+}
+/* Simple: lưới chấm ở hai góc + dải sáng xanh mảnh (kiểu trang trí ShunguangDecor). */
+:global(html[data-mode="simple"]) .backdrop {
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--line-2) 90%, transparent) 1.3px, transparent 1.5px) 0 0 / 12px 12px,
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent);
+  -webkit-mask-image: radial-gradient(ellipse 34% 40% at 8% 100%, #000, transparent 70%),
+    radial-gradient(ellipse 30% 34% at 82% 0%, #000, transparent 70%);
+  mask-image: radial-gradient(ellipse 34% 40% at 8% 100%, #000, transparent 70%),
+    radial-gradient(ellipse 30% 34% at 82% 0%, #000, transparent 70%);
+}
+/* Cute: chấm bi + hai đốm màu mềm. */
+:global(html[data-mode="cute"]) .backdrop {
+  background:
+    radial-gradient(circle at 1px 1px, rgb(223 77 148 / 0.13) 1.2px, transparent 1.6px) 0 0 / 18px 18px,
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgb(86 198 228 / 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 0% 100%, rgb(223 77 148 / 0.12), transparent 70%);
+}
+
+/* ------------------------------ Thanh tiêu đề ------------------------------ */
+.titlebar {
+  grid-area: title;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 14px;
+  background: var(--titlebar);
+  box-shadow: inset 0 -1px 0 var(--line);
+  animation: dropIn 0.6s var(--out) both;
+}
+@keyframes dropIn {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+.titleLogo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.titleBrand {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.titleBrand i {
+  font-style: normal;
+  color: var(--accent);
+  margin: 0 3px;
+}
+.crumb {
+  position: relative;
+  padding-left: 13px;
+  font-size: 11.5px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.crumb::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  background: var(--accent-2);
+  transform: rotate(45deg);
+}
+.playing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  max-width: 300px;
+  padding: 0 12px;
+  border: 0;
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 40%, transparent);
+  color: var(--success);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.playing b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+  font-weight: 600;
+}
+.liveDot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--success);
+  transform: rotate(45deg);
+}
+.liveDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  animation: ping 1.8s var(--out) infinite;
+}
+@keyframes ping {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+.shadeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 24px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-2);
+  font-size: 11px;
+  transition:
+    box-shadow var(--t-hover),
+    color var(--t-hover);
+}
+.shadeBtn:hover {
+  box-shadow: inset 0 0 0 1px var(--accent-2);
+  color: var(--text);
+}
+.shadeIcons {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  overflow: hidden;
+}
+.shadeIcons svg {
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  height: 14px;
+  transition:
+    transform 0.5s var(--ov),
+    opacity 0.3s;
+}
+.shadeIcons svg:first-child {
+  color: var(--warning);
+}
+.shadeIcons svg:last-child {
+  color: var(--accent-2);
+}
+.shadeIcons[data-light="true"] svg:last-child,
+.shadeIcons[data-light="false"] svg:first-child {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) rotate(90deg);
+}
+.winBtns {
+  display: flex;
+  align-self: stretch;
+}
+.winBtns button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  transition:
+    background-color var(--t-hover),
+    color var(--t-hover);
+}
+.winBtns button svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.6;
+}
+.winBtns button:hover {
+  background: var(--panel-hi);
+  color: var(--text);
+}
+.winBtns .close:hover {
+  background: #e5484d;
+  color: #fff;
+}
+
+/* ------------------------------ Cột điều hướng phải ------------------------------ */
+.rail {
+  grid-area: rail;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 18px 12px 14px;
+  background: var(--rail);
+  box-shadow: inset 1px 0 0 var(--line);
+  animation: railIn 0.7s var(--out) both;
+}
+@keyframes railIn {
+  from {
+    opacity: 0;
+    transform: translate3d(30px, 0, 0);
+  }
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+.brandLogo {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  object-fit: contain;
+  transition: transform 0.6s var(--ov);
+}
+.brand:hover .brandLogo {
+  transform: rotate(-8deg) scale(1.06);
+}
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1;
+}
+.wordmark b {
+  font-family: var(--font-display);
+  /* Tên dài (TACHYON) phải vừa cột menu: ~0,74em mỗi chữ kể cả giãn chữ, chỗ trống ~104px cạnh logo. */
+  font-size: min(23px, calc(104px / (var(--wm-len, 4) * 0.74)));
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  background: var(--wordmark);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wordmark small {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.62em;
+  color: var(--text-3);
+}
+.railLabel {
+  margin: 16px 8px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.navGroup + .navGroup {
+  margin-top: 6px;
+  padding-top: 6px;
+  box-shadow: inset 0 1px 0 var(--line);
+}
+.navItem {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 37px;
+  flex: none;
+  padding: 0 10px 0 9px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: 12.5px;
+  text-align: left;
+  transition: color 0.35s;
+}
+/* Nền trượt vào từ phải khi rê (transform), giữ nguyên khi đang chọn. */
+.navItem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--panel-hi);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--out);
+}
+.navItem:hover::before {
+  transform: none;
+}
+.navItem:hover {
+  color: var(--text);
+}
+/* Vạch chỉ mục đang chọn ở mép trái (phía nội dung). */
+.navItem::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  background: var(--accent-2);
+  transform: scaleY(0);
+  transition: transform 0.45s var(--ov);
+}
+.navItem[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--accent-soft), transparent 85%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent),
+    inset 0 0 18px -6px var(--accent);
+}
+.navItem[aria-current="page"]::after {
+  transform: none;
+}
+.navIcon {
+  transition: transform 0.2s var(--out);
+}
+.navItem:hover .navIcon {
+  transform: translate3d(0, -2px, 0) rotate(-3deg) scale(1.09);
+}
+/* Chữ cuộn lên khi rê: bản sao màu nhấn đi lên thay bản gốc. */
+.roll {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  line-height: 18px;
+  overflow: hidden;
+}
+.roll span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: transform 0.35s var(--out);
+}
+.roll span + span {
+  color: var(--accent-2-ink);
+}
+.navItem:hover .roll span {
+  transform: translate3d(0, -100%, 0);
+}
+.navItem[aria-current="page"] .roll span + span {
+  color: var(--text);
+}
+.count {
+  min-width: 20px;
+  height: 17px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Thẻ chế độ giao diện + cột sóng nhạc. */
+.themeCard {
+  --c: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding: 11px 12px 10px;
+  border: 0;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  text-align: left;
+  transition: box-shadow var(--t-hover);
+}
+.themeCard:hover {
+  box-shadow: inset 0 0 0 1px var(--accent-2);
+}
+.themeTag {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--accent-2-ink);
+}
+.themeTag i {
+  font-style: normal;
+  color: var(--text-3);
+}
+.themeLine {
+  font-size: 12px;
+  color: var(--text);
+}
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  margin-top: 4px;
+}
+.eq i {
+  flex: 1;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent), var(--accent-3));
+  transform-origin: bottom;
+  animation: eq 1.4s steps(9) infinite alternate;
+}
+.eq i:nth-child(3n) {
+  background: linear-gradient(180deg, var(--accent-2), var(--accent-3));
+}
+@keyframes eq {
+  0% {
+    transform: scaleY(0.15);
+  }
+  40% {
+    transform: scaleY(0.85);
+  }
+  70% {
+    transform: scaleY(0.35);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* ------------------------------ Thanh dưới ------------------------------ */
+.bar {
+  grid-area: bar;
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px 0 14px;
+  background: var(--bar);
+  box-shadow: inset 0 1px 0 var(--line);
+}
+.tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: 11.5px;
+  white-space: nowrap;
+  transition: color var(--t-hover);
+}
+.tool::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 1px;
+  background: var(--accent-2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--out);
+}
+.tool:hover:not(:disabled) {
+  color: var(--text);
+}
+.tool:hover:not(:disabled)::after,
+.toolOn::after {
+  transform: none;
+}
+.tool:hover:not(:disabled) :global(.art) {
+  transform: translate3d(0, -2px, 0) rotate(-3deg);
+}
+.tool :global(.art) {
+  transition: transform 0.2s var(--out);
+}
+.tool:disabled {
+  opacity: 0.4;
+}
+.toolOn {
+  color: var(--text);
+}
+.spinning {
+  animation: spin 1s linear infinite;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 280px;
+  padding: 0 12px;
+  font-size: 11.5px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.status b {
+  color: var(--text);
+  font-weight: 600;
+}
+.status[data-state="idle"] .liveDot {
+  background: var(--accent-2);
+}
+.status[data-state="idle"] .liveDot::after {
+  animation: none;
+}
+.status[data-state="prep"] .liveDot {
+  background: var(--warning);
+}
+.ver {
+  padding: 0 12px;
+  box-shadow:
+    inset 1px 0 0 var(--line),
+    inset -1px 0 0 var(--line);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+.accountWrap {
+  position: relative;
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  max-width: 220px;
+  padding: 0 8px 0 10px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  transition: background-color var(--t-hover);
+}
+.account:hover,
+.account[aria-expanded="true"] {
+  background: var(--panel-hi);
+}
+.accountText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.accountText b {
+  font-size: 12px;
+  font-weight: 600;
+}
+.accountText small {
+  font-size: 10px;
+  color: var(--text-3);
+}
+.chev {
+  width: 12px;
+  height: 12px;
+  color: var(--text-3);
+  transform: rotate(180deg);
+  transition: transform 0.3s var(--out);
+}
+.account[aria-expanded="true"] .chev {
+  transform: none;
+}
+.accountMenu {
+  --c: 12px;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 40;
+  width: 260px;
+  padding: 8px 0 6px;
+  background: var(--panel);
+  box-shadow:
+    inset 0 0 0 1px var(--line-2),
+    0 18px 40px var(--shade);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  animation: menuUp 0.3s var(--out) both;
+}
+@keyframes menuUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}
+.menuLabel {
+  display: block;
+  padding: 2px 14px 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.accountItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 14px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: 12.5px;
+  text-align: left;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.accountItem small {
+  font-size: 10px;
+  color: var(--text-3);
+}
+.accountItem:hover {
+  background: var(--panel-hi);
+  color: var(--text);
+}
+.accountItem[aria-selected="true"] {
+  color: var(--text);
+}
+.check {
+  width: 13px;
+  height: 13px;
+  color: var(--accent-2);
+}
+.manage {
+  margin-top: 4px;
+  padding-top: 9px;
+  box-shadow: inset 0 1px 0 var(--line);
+  color: var(--accent-2-ink);
+}
+.manage :global(.glyph) {
+  width: 14px;
+  height: 14px;
+}
+/* Keyframe phải nằm cùng file module (CSS Modules đổi tên keyframe theo file). */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

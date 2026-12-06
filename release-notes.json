@@ -1,0 +1,202 @@
+[
+  {
+    "version": "1.0.3",
+    "date": "2026-12-01",
+    "title": "Sửa lỗi văng game khi có pháo hoa nổ",
+    "items": [
+      "Bản Java: sửa lỗi thỉnh thoảng văng game (\"Ticking Particle\", mã thoát -1) khi có pháo hoa nổ ở xa trong lúc bật Giảm hạt hiệu ứng."
+    ]
+  },
+  {
+    "version": "1.0.2",
+    "date": "2026-12-01",
+    "title": "Sửa biểu tượng LunaClient trong danh sách Tab",
+    "items": [
+      "Bản Java: huy hiệu LunaClient trong danh sách người chơi (phím Tab) hiện lại, không còn chỉ là một khoảng trống.",
+      "Horizon: biểu tượng LunaClient mà server hiển thị qua placeholder (cạnh tên, chat, bảng điểm) giờ hiện đúng hình, không còn ô vuông."
+    ]
+  },
+  {
+    "version": "1.0.1",
+    "date": "2026-11-30",
+    "title": "Cosmetics hiện tức thì + Tủ đồ 3D",
+    "items": [
+      "Huy hiệu, cape và cosmetics của người dùng LunaClient hiện gần như ngay khi vào server (trước đây chậm 5–20 giây).",
+      "Tủ đồ: xem trước nhân vật 3D bằng skin thật của bạn (tài khoản offline dùng skin mặc định của game), rê chuột lên món đồ để mặc thử.",
+      "Ảnh món đồ trong Tủ đồ giờ là hình 3D thay vì texture phẳng.",
+      "Horizon: hiện mũ, áo choàng, trượng, sách của LunaClient trên người chơi."
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-11-29",
+    "title": "LunaClient 1.0: Horizon đầy đủ tính năng, launcher nhẹ hơn, màn hình tải Luna",
+    "items": [
+      "Horizon bản Luna có menu mod (Right Shift) cả ở màn hình chính, HUD Luna theo chủ đề, Zoom (giữ C, cuộn để chỉnh), Freelook (giữ Alt trái), cape và huy hiệu LunaClient.",
+      "Thêm cho Horizon: Đếm Totem, Bấm giờ (J/K), Bầu trời Luna, Motion blur, Rewind (F7 lưu 30 giây vừa chơi), Radio và Media player, thanh thời gian dưới biểu tượng hiệu ứng.",
+      "Horizon có sẵn bản đồ World Atlas (bản đồ nhỏ, N bật/tắt, M bản đồ thế giới, Y đặt điểm đánh dấu) và Universal Viewer (tìm vật phẩm trong túi, xem đồ trong hộp shulker và túi, xem trước bản đồ), đã Việt hoá.",
+      "Horizon chạy mượt hơn: luồng phụ ưu tiên thấp, tự giảm số luồng khi giật, giảm FPS khi thu nhỏ cửa sổ; lịch sử chat dài hơn.",
+      "Màn hình tải lúc mở game đổi sang giao diện Luna, cả bản Java lẫn Horizon.",
+      "Bản Java: giảm hạt hiệu ứng ở xa và tự giảm chi tiết khi tụt FPS, đỡ giật ở chỗ đông người đánh nhau; thêm ô Chẩn đoán FPS.",
+      "Sửa lỗi mod tự thoát khi mở game bản 26.1.2, 26.2, 26.3.",
+      "Launcher mượt hơn khi game đang chạy; thêm \"Giao diện nhẹ (máy yếu)\" trong tab Giao diện, tự gợi ý khi máy bị giật.",
+      "Máy Windows thiếu hoặc hỏng WebView2: launcher tự tải và cài lại thay vì không mở được.",
+      "Cape và mô hình cosmetic tải từ máy chủ, món mới không cần cập nhật launcher; người chơi tự làm cosmetic bằng Blockbench và gửi duyệt.",
+      "Bỏ chế độ giao diện Arcana; ai đang dùng sẽ chuyển sang Cute."
+    ]
+  },
+  {
+    "version": "0.5.0",
+    "date": "2026-11-19",
+    "title": "Giao diện mới toàn bộ, sửa đứng game khi tải pack server, thêm Horizon (thử nghiệm)",
+    "items": [
+      "Launcher làm lại toàn bộ giao diện với 4 chủ đề Simple, Synth 80, Cute, Arcana, mỗi chủ đề có cả nền sáng và nền tối.",
+      "Giao diện trong game (màn hình chính, menu Right Shift, menu mod) làm lại theo launcher, dùng font của Minecraft nên cửa sổ nhỏ vẫn nét; chữ không còn tràn khung khi bật hay tắt \"Ép dùng font Unicode\".",
+      "Sửa đứng game khi vào server có pack bắt buộc khó giải nén (như Wynncraft): launcher tự tắt mod gây treo trước khi chơi (tắt được ở Cài đặt › Bảo mật).",
+      "Cấu hình bộ nhớ Java mới và game được ưu tiên CPU cao hơn, mượt hơn trên máy ít nhân; mod trong game cũng được tối ưu thêm.",
+      "Horizon (thử nghiệm): chơi Minecraft 26.3 bản viết lại bằng Rust, cần tài khoản Microsoft. Bản Horizon có màn hình chính Luna đi kèm luôn bộ cài, chưa có menu mod và HUD trong thế giới."
+    ]
+  },
+  {
+    "version": "0.4.3",
+    "date": "2026-11-04",
+    "title": "Màn hình chính mới, chữ nét hơn, đỡ tụt FPS ở vườn cây",
+    "items": [
+      "Màn hình chính trong game làm mới cho Simple (xanh đêm, nền panorama của game) và Cute (hồ bơi đêm hồng), chữ dựng đúng cỡ nên không còn mờ.",
+      "Tính năng mới Tối ưu thực thể (bật sẵn): cây trồng, nội thất của Nexo/CustomCrops ở sau lưng hoặc quá xa không còn bị vẽ — vào vườn đỡ tụt FPS.",
+      "Motion blur chỉnh được 5 mức độ mạnh.",
+      "Nút Mod Menu (danh sách mod đã cài) ở màn hình chính, menu Right Shift và menu mod.",
+      "Menu mod và trang chỉnh HUD trong suốt, thấy được game phía sau (chỉnh độ trong suốt ở Cài đặt chung).",
+      "Đăng nhập Microsoft bị từ chối giờ có hướng dẫn tiếng Việt cách xử lý."
+    ]
+  },
+  {
+    "version": "0.4.2",
+    "date": "2026-10-29",
+    "silent": true,
+    "title": "Giao diện phóng theo cửa sổ, hộp thoại xoá mới, Aurora Arcana",
+    "items": [
+      "Bản im lặng theo yêu cầu: không đăng lên Tin tức.",
+      "Giao diện phóng theo cỡ cửa sổ (chuẩn 1200×740) nên cửa sổ nhỏ hay toàn màn hình đều cùng bố cục.",
+      "Xoá phiên bản dùng hộp thoại của launcher có Aurora (Cute/Arcana) thay hộp thoại Windows.",
+      "Arcana: Aurora quay lưng đứng giữa đường kẻ cột trái ở mọi tab, thẻ Lối tắt ở trang chủ, Aurora các tab to hơn."
+    ]
+  },
+  {
+    "version": "0.4.1",
+    "date": "2026-10-29",
+    "silent": true,
+    "title": "Sửa hỏi tải resource pack mỗi lần vào server, trang chủ Arcana mới",
+    "items": [
+      "Bản im lặng theo yêu cầu: không đăng lên Tin tức.",
+      "Mod: vào server bằng thẻ server ở màn hình chính / Vào nhanh dùng mục đã lưu trong servers.dat, nên server có pack bắt buộc (Nexo…) không hỏi lại sau khi đã đồng ý.",
+      "Launcher: trang chủ chế độ Arcana làm theo bản xuất Luna UI Studio (4 dáng Aurora nổi, bỏ dải Khoảnh khắc, thẻ so le), sidebar/header/nút Chơi Arcana mới."
+    ]
+  },
+  {
+    "version": "0.4.0",
+    "date": "2026-10-29",
+    "title": "Mang mod từ launcher cũ sang, màn hình chính mới",
+    "items": [
+      "Chuyển từ launcher khác không cần cài lại mod: lần đầu mở, launcher tìm TLauncher, Legacy Launcher, SKLauncher, Prism, CurseForge, Modrinth, ATLauncher, Lunar Client, Feather… và hỏi bạn có muốn mang mod + cài đặt sang thành phiên bản riêng không. Mở lại bất cứ lúc nào ở trang Phiên bản → Nhập từ launcher khác.",
+      "Tài khoản đăng nhập của launcher cũ không bao giờ bị sao chép; launcher cũ giữ nguyên.",
+      "Màn hình chính trong game (chế độ Cute) làm lại: nền mây ruy băng, thẻ server hiện số người online và ping, Aurora cạnh nút, hạt lấp lánh.",
+      "Cột menu bên phải mới: rê chuột vào là thẻ chi tiết trượt ra, bấm vào cài đặt, mod, HUD, ảnh chụp, cape hoặc thoát game.",
+      "Server có thể nhận biết bạn đang dùng client (cho quà, giftcode dành riêng người dùng client) và hiện biểu tượng client cạnh tên."
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "date": "2026-10-28",
+    "title": "Giao diện mới, chơi được 1.21 → 26.3, thêm 28 tính năng",
+    "items": [
+      "Launcher giao diện mới: thanh bên trái, trang chủ có banner Aurora, tab Giao diện để chọn tên client, logo, 20 hình nền.",
+      "Đăng nhập Microsoft nhanh hơn: quét mã QR hoặc mở trình duyệt.",
+      "Mod LunaClient chạy trên mọi bản từ 1.21 đến 26.3.",
+      "Tối ưu sâu dùng Fabulously Optimized, tự cập nhật mỗi lần bấm Chơi. Game tự trả RAM thừa về Windows khi rảnh.",
+      "Tính năng mới trong menu Right Shift: Radio, Media player, Rewind (xem lại 30 giây vừa chơi), bản đồ nhỏ, xem trước shulker, đang nhìn gì, hồi chiêu, đồng đội, mức sáng, túi đồ trên HUD.",
+      "Thêm: vào nhanh server, tin nhắn nhanh, ẩn tên, ngồi bật sẵn, ranh giới chunk, tắt sương mù, tắt mờ menu, tooltip cuộn được, motion blur.",
+      "Hình ảnh: skin 3D (dùng mod 3D Skin Layers của tr7zw, tự cài), thuốc phát sáng, đổi màu ánh phù phép, bầu trời Luna, vật phẩm rơi nằm phẳng hoặc 2D, hình ảnh kiểu 1.7, viền đỏ khi máu thấp.",
+      "Tạo tài khoản offline tự do, không cần đăng nhập Microsoft trước.",
+      "Zoom tự nhường phím C cho Zoomify nếu bạn đã cài. Sửa lỗi tụt khung hình khi cuộn chỉnh zoom."
+    ]
+  },
+  {
+    "version": "0.2.2",
+    "date": "2026-10-22",
+    "title": "Tài khoản offline cần bản quyền",
+    "items": [
+      "Muốn tạo tài khoản offline mới, bạn cần đăng nhập tài khoản Microsoft có Minecraft bản quyền ít nhất một lần.",
+      "Tài khoản offline đã tạo từ trước vẫn dùng bình thường."
+    ]
+  },
+  {
+    "version": "0.2.1",
+    "date": "2026-10-22",
+    "title": "Thêm 23 tính năng trong game",
+    "items": [
+      "Ô HUD mới: la bàn, địa chỉ server, RAM, tốc độ, đếm ngày, bấm giờ, resource pack đang dùng.",
+      "Tâm ngắm tự chỉnh (5 kiểu, màu, cỡ, độ dày), màu trúng đòn, viền khối, màu hitbox, thêm hạt khi đánh.",
+      "Đổi giờ và tắt mưa chỉ phía bạn thấy, ẩn thanh boss, bảng điểm ẩn số đỏ và chỉnh cỡ.",
+      "Chat: giờ gửi, gộp tin lặp lại (x2, x3), mặt người chơi cạnh tin nhắn.",
+      "Waypoint (phím B), nhìn ra sau (gán phím), chụp màn hình F2 tự copy để dán vào Discord, thấy tên mình ở góc nhìn 3."
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-10-22",
+    "title": "Thông báo cập nhật và tin tức tự động",
+    "items": [
+      "Có bản mới là launcher báo ngay (kiểm tra 15 phút một lần), kể cả khi bạn đang trong game.",
+      "Tab Tin tức hiện ghi chú của từng bản cập nhật, luôn mới nhất mà không cần cài lại.",
+      "Sau khi cập nhật, launcher cho xem bản mới có gì.",
+      "Màn hình chính trong game to hơn trên màn hình lớn, logo nổi bật hơn."
+    ]
+  },
+  {
+    "version": "0.1.9",
+    "date": "2026-10-22",
+    "title": "Gói Luna Tối ưu, tính năng PvP và chống hack",
+    "items": [
+      "Gói cài sẵn Luna Tối ưu (dựa trên Fabulously Optimized): hơn 50 mod tăng FPS, đã chỉnh sẵn config.",
+      "10 tính năng PvP trong menu Right Shift: đếm Totem, Combo, khoảng cách đánh, máu trên tên, Totem nhỏ, lửa thấp…",
+      "Tự chặn mod và client hack (Freecam vẫn dùng được).",
+      "Tìm mod CurseForge không cần tự xin khoá API."
+    ]
+  },
+  {
+    "version": "0.1.8",
+    "date": "2026-10-21",
+    "title": "Tự cập nhật và tài khoản offline",
+    "items": [
+      "Mở launcher là tự tải và cài bản mới.",
+      "Thêm tài khoản offline để chơi server offline và LAN."
+    ]
+  },
+  {
+    "version": "0.1.7",
+    "date": "2026-10-21",
+    "title": "Sửa giật hình",
+    "items": [
+      "Aurora ở banner không còn giật trên máy tắt hiệu ứng hoạt ảnh của Windows."
+    ]
+  },
+  {
+    "version": "0.1.6",
+    "date": "2026-10-21",
+    "title": "Sửa màn hình chính trong game",
+    "items": [
+      "Màn hình chính LunaClient không còn bị thay bằng màn hình gốc sau khi thoát Chơi đơn.",
+      "Bỏ hiệu ứng giật ở nút Chơi."
+    ]
+  },
+  {
+    "version": "0.1.5",
+    "date": "2026-10-21",
+    "title": "Giao diện mới và cape",
+    "items": [
+      "Giao diện launcher và mod dùng bộ asset Luna/Tachyon, font mới.",
+      "Cape Crystal Moon và Aurora, người dùng LunaClient thấy cape của nhau."
+    ]
+  }
+]

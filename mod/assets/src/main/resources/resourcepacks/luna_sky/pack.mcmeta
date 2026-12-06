@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "description": "Bầu trời Luna: mặt trời hồng, mặt trăng pha lê (LunaClient)",
+    "pack_format": 34,
+    "supported_formats": [
+      34,
+      1000
+    ],
+    "min_format": 34,
+    "max_format": 1000
+  }
+}

@@ -1,0 +1,20 @@
+name: LunaClientDetector
+version: '${version}'
+main: net.asgmc.lunadetector.LunaClientDetectorPlugin
+api-version: '1.21'
+folia-supported: true
+authors: [Luna]
+description: Nhận diện người chơi đang dùng LunaClient/TachyonClient và cung cấp placeholder PlaceholderAPI.
+softdepend: [PlaceholderAPI]
+
+commands:
+  lunaclient:
+    description: Quản lý LunaClientDetector.
+    usage: /<command> <list|check|reload|pack>
+    aliases: [lcd]
+    permission: lunaclient.admin
+
+permissions:
+  lunaclient.admin:
+    description: Dùng lệnh quản trị /lunaclient.
+    default: op

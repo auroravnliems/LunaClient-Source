@@ -1,0 +1,164 @@
+/* Nút CHƠI (PlayButton) — bản lớn dùng lớp .jb của globals.css. */
+.big {
+  flex: none;
+}
+.compact svg {
+  fill: currentColor;
+}
+
+/* Đang tải: khung vát, phần đã xong tô bằng transform scaleX (--p 0..1). */
+.busy {
+  --c: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  width: 230px;
+  height: 52px;
+  padding: 0 18px;
+  border: 0;
+  background: var(--panel-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+  color: var(--text);
+  cursor: progress;
+}
+.busySm {
+  --c: 6px;
+  width: 170px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 11.5px;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--cta);
+  opacity: 0.32;
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+  transition: transform 0.4s var(--out);
+}
+.busy[data-indeterminate="true"] .fill {
+  width: 40%;
+  transform: none;
+  animation: sweep 1.3s ease-in-out infinite;
+}
+.label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.pct {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+.busySm .pct {
+  font-size: 11px;
+}
+@keyframes sweep {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(260%, 0, 0);
+  }
+}
+
+/* Đang chơi: khối xanh + nút tắt vuông. */
+.runningWrap {
+  display: flex;
+  height: 52px;
+  flex: none;
+}
+.runningSm {
+  height: 28px;
+}
+.running {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  border: 0;
+  background: color-mix(in srgb, var(--success) 16%, var(--panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 60%, transparent);
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.runningSm .running {
+  padding: 0 10px;
+  font-size: 11.5px;
+}
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  background: var(--success);
+  transform: rotate(45deg);
+}
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  animation: ping 1.6s var(--out) infinite;
+}
+@keyframes ping {
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+.stop {
+  --c: 10px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  border: 0;
+  background: color-mix(in srgb, var(--danger) 18%, var(--panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 60%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+  color: var(--danger);
+  transition: background-color var(--t-hover);
+}
+.runningSm .stop {
+  --c: 6px;
+  width: 30px;
+}
+.stop:hover {
+  background: var(--danger);
+  color: #fff;
+}
+.stop svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* Dòng chi tiết dưới thanh tiến độ (Horizon: log của bước chuẩn bị, tiếng Anh). */
+.busyWrap {
+  position: relative;
+  flex: none;
+}
+.detail {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  width: max(100%, 360px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-3);
+}
